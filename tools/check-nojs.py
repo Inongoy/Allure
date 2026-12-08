@@ -17,7 +17,7 @@ BASE = "http://localhost:8080"
 MUST_SEE = {
     "index": ["h1", ".cover__img", ".statement__body"],
     "work": ["h1", ".chapter-item__img", ".chapter-item__title"],
-    "work-midnight-frames": ["h1", ".pj-gallery img", ".pj-lead"],
+    "work-midnight-frames": ["h1", ".pj-gallery img", ".pj-hero__title"],
     "services": ["h1", ".svc-module__media img", ".svc-module__claim"],
     "about": ["h1", ".ab-portrait img", ".ab-manifesto__body p"],
     "contact": ["h1", ".ct-form", ".ct-card__value"],
