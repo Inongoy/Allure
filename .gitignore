@@ -1,4 +1,5 @@
 node_modules/
+__pycache__/
 
 # Verification artifacts — regenerate with tools/shoot.py
 tools/shots/
