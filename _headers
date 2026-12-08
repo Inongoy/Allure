@@ -1,0 +1,21 @@
+# HTTP response headers for header-capable hosts (Netlify, Cloudflare Pages).
+#
+# GitHub Pages CANNOT set custom response headers, so it ignores this file (the CSP
+# and referrer policy are ALSO set via <meta> in every page's <head>, which is what
+# actually protects the GitHub Pages deployment). The header-only defenses below —
+# frame-ancestors / X-Frame-Options (clickjacking), HSTS, X-Content-Type-Options,
+# Permissions-Policy, COOP/CORP — cannot be expressed in <meta>, so they only take
+# effect if this site is served from a host that honours _headers.
+#
+# Keep the Content-Security-Policy here in sync with the <meta http-equiv> CSP in the
+# HTML (this one adds frame-ancestors, which is ignored in <meta>).
+
+/*
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://api.emailjs.com; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), autoplay=(self), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin

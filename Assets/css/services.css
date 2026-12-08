@@ -1,0 +1,282 @@
+/* =========================================================================
+   ALLURE — Services
+
+   MODULE CONTRACT
+   Each capability is a self-contained `.svc-module` — it owns its own heading,
+   media, copy and list, and depends on nothing outside allure.css + this file.
+   To graduate one into its own sub-page (services-tv.html etc.): copy the
+   <section class="svc-module"> block into the new page, link these two
+   stylesheets, and it renders identically. No rebuild, no untangling.
+   ========================================================================= */
+
+.svc-hero {
+    min-height: 66svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: calc(var(--nav-h) + 4rem) var(--gutter) clamp(3rem, 7vw, 5rem);
+    position: relative;
+    isolation: isolate;
+}
+
+.svc-hero__bloom {
+    position: absolute;
+    top: -5%;
+    right: 5%;
+    width: min(52rem, 85vw);
+    aspect-ratio: 1;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(circle closest-side,
+            rgba(255, 95, 162, 0.12),
+            rgba(255, 106, 26, 0.07) 45%,
+            transparent 70%);
+    animation: svc-breathe 12s var(--ease-in-out) infinite alternate;
+}
+
+@keyframes svc-breathe {
+    from { opacity: 0.5; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1.06); }
+}
+
+.svc-hero__title {
+    font-size: var(--step-hero);
+    line-height: 0.92;
+    margin: 1.5rem 0;
+    max-width: 13ch;
+}
+
+.svc-hero__title em {
+    font-style: italic;
+}
+
+/* -- index: the four capabilities, listed before they're explained -- */
+
+.svc-index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 2rem;
+    list-style: none;
+    padding: 0;
+}
+
+.svc-index a {
+    display: inline-block;
+    font-size: var(--step-xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    transition: border-color var(--dur) var(--ease-out),
+                color var(--dur) var(--ease-out);
+}
+
+.svc-index a:hover {
+    border-color: var(--ember-orange);
+    color: var(--ink);
+}
+
+/* --------------------------------------------------------------- module */
+
+.svc-module {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    padding: clamp(4.5rem, 11vh, 9rem) var(--gutter);
+    border-top: 1px solid var(--line);
+    /* Anchored jumps must clear the fixed nav. */
+    scroll-margin-top: var(--nav-h);
+}
+
+.svc-module__media {
+    grid-column: 1 / span 5;
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    background: var(--surface);
+    align-self: start;
+}
+
+.svc-module:nth-of-type(even) .svc-module__media {
+    grid-column: 8 / span 5;
+    grid-row: 1;
+}
+
+.svc-module:nth-of-type(even) .svc-module__body {
+    grid-column: 1 / span 6;
+    grid-row: 1;
+}
+
+.svc-module__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background-size: cover;
+    background-position: center;
+    filter: saturate(0.75) contrast(1.05) brightness(0.8);
+    transform: scale(1.05);
+    transition: opacity var(--dur-slow) var(--ease-out),
+                transform 1400ms var(--ease-out),
+                filter var(--dur-slow) var(--ease-out);
+}
+
+/* Blur-up is JS-driven; without JS the image must simply be there. */
+.js .svc-module__media img {
+    opacity: 0;
+}
+
+.js .svc-module__media img.is-loaded {
+    opacity: 1;
+}
+
+.svc-module__media:hover img {
+    filter: saturate(1) contrast(1.05) brightness(1);
+    transform: scale(1);
+}
+
+.svc-module__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(to top, rgba(11, 10, 10, 0.7), transparent 55%);
+}
+
+.svc-module__body {
+    grid-column: 7 / span 6;
+}
+
+.svc-module__n {
+    font-size: var(--step-xs);
+    letter-spacing: 0.24em;
+    color: transparent;
+    background: var(--ember);
+    background-clip: text;
+    -webkit-background-clip: text;
+}
+
+.svc-module__title {
+    font-size: var(--step-xl);
+    line-height: 1;
+    margin: 1rem 0 1.5rem;
+}
+
+/* The capability line — what this actually buys you, not a line item. */
+.svc-module__claim {
+    font-family: var(--display);
+    font-size: var(--step-l);
+    line-height: 1.25;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    max-width: 20ch;
+}
+
+.svc-module__copy {
+    color: var(--muted);
+    max-width: var(--measure);
+    margin-bottom: 2.5rem;
+}
+
+.svc-module__list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 0.75rem 2rem;
+}
+
+.svc-module__list li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.95rem;
+    color: var(--muted);
+}
+
+/* A hand-drawn tick instead of a bullet — the tattoo-flash hand, used small. */
+.svc-module__list li::before {
+    content: '';
+    flex: none;
+    width: 0.6rem;
+    height: 0.6rem;
+    background: var(--ember);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1 6.5 4.2 10 11 1.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1 6.5 4.2 10 11 1.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* Placeholder for the future sub-page link. Swap href when it ships. */
+.svc-module__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: var(--step-xs);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    transition: border-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+}
+
+.svc-module__more:hover {
+    border-color: var(--ember-orange);
+    color: var(--ink);
+}
+
+/* ---------------------------------------------------------------- close */
+
+.svc-close {
+    padding: clamp(5rem, 13vh, 10rem) var(--gutter);
+    border-top: 1px solid var(--line);
+    text-align: center;
+}
+
+.svc-close h2 {
+    font-size: var(--step-xl);
+    font-style: italic;
+    margin: 1rem 0 2.5rem;
+}
+
+/* --------------------------------------------------------------- mobile */
+
+@media (max-width: 900px) {
+    .svc-module,
+    .svc-module:nth-of-type(even) {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .svc-module__media,
+    .svc-module__body,
+    .svc-module:nth-of-type(even) .svc-module__media,
+    .svc-module:nth-of-type(even) .svc-module__body {
+        grid-column: 1 / -1;
+        grid-row: auto;
+    }
+
+    .svc-module__media {
+        aspect-ratio: 4 / 3;
+    }
+
+    .svc-hero__title {
+        max-width: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .svc-hero__bloom {
+        animation: none;
+    }
+
+    .svc-module__media img {
+        opacity: 1;
+        transform: none;
+    }
+}

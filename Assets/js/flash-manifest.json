@@ -1,0 +1,566 @@
+{
+ "sheet": {
+  "w": 963,
+  "h": 716
+ },
+ "pieces": [
+  {
+   "name": "script",
+   "src": "images/flash/00-script.webp",
+   "x": 1.661,
+   "y": 12.57,
+   "w": 94.496,
+   "area": 84597,
+   "welded": true
+  },
+  {
+   "name": "wolf",
+   "src": "images/flash/01-wolf.webp",
+   "x": 9.865,
+   "y": 3.073,
+   "w": 26.272,
+   "area": 37326,
+   "welded": true
+  },
+  {
+   "name": "tiger",
+   "src": "images/flash/02-tiger.webp",
+   "x": 84.32,
+   "y": 21.508,
+   "w": 14.642,
+   "area": 29636,
+   "welded": true
+  },
+  {
+   "name": "wordmark-2",
+   "src": "images/flash/03-wordmark-2.webp",
+   "x": 14.538,
+   "y": 86.173,
+   "w": 69.574,
+   "area": 22916,
+   "welded": true
+  },
+  {
+   "name": "tiger-head",
+   "src": "images/flash/04-tiger-head.webp",
+   "x": 40.083,
+   "y": 5.028,
+   "w": 21.184,
+   "area": 21111,
+   "welded": true
+  },
+  {
+   "name": "gloves",
+   "src": "images/flash/05-gloves.webp",
+   "x": 39.772,
+   "y": 55.726,
+   "w": 19.73,
+   "area": 20178,
+   "welded": true
+  },
+  {
+   "name": "heart-face",
+   "src": "images/flash/06-heart-face.webp",
+   "x": 60.852,
+   "y": 55.726,
+   "w": 12.876,
+   "area": 8504,
+   "welded": true
+  },
+  {
+   "name": "mace",
+   "src": "images/flash/07-mace.webp",
+   "x": 77.051,
+   "y": 71.089,
+   "w": 14.33,
+   "area": 6364,
+   "welded": true
+  },
+  {
+   "name": "spark-69",
+   "src": "images/flash/08-spark-69.webp",
+   "x": 19.107,
+   "y": 73.464,
+   "w": 34.476,
+   "area": 5369,
+   "welded": true
+  },
+  {
+   "name": "biohazard",
+   "src": "images/flash/09-biohazard.webp",
+   "x": 28.245,
+   "y": 59.218,
+   "w": 7.269,
+   "area": 2419,
+   "welded": true
+  },
+  {
+   "name": "spark-49",
+   "src": "images/flash/10-spark-49.webp",
+   "x": 73.728,
+   "y": 59.777,
+   "w": 10.592,
+   "area": 2248,
+   "welded": false
+  },
+  {
+   "name": "spark-73",
+   "src": "images/flash/11-spark-73.webp",
+   "x": 4.881,
+   "y": 82.402,
+   "w": 6.023,
+   "area": 1485,
+   "welded": false
+  },
+  {
+   "name": "spark-74",
+   "src": "images/flash/12-spark-74.webp",
+   "x": 87.85,
+   "y": 82.542,
+   "w": 5.919,
+   "area": 1240,
+   "welded": false
+  },
+  {
+   "name": "spark-54",
+   "src": "images/flash/13-spark-54.webp",
+   "x": 35.514,
+   "y": 62.43,
+   "w": 4.154,
+   "area": 1148,
+   "welded": false
+  },
+  {
+   "name": "spark-15",
+   "src": "images/flash/14-spark-15.webp",
+   "x": 75.389,
+   "y": 16.899,
+   "w": 7.165,
+   "area": 1043,
+   "welded": false
+  },
+  {
+   "name": "spark-35",
+   "src": "images/flash/15-spark-35.webp",
+   "x": 73.209,
+   "y": 35.754,
+   "w": 5.4,
+   "area": 1037,
+   "welded": false
+  },
+  {
+   "name": "spark-9",
+   "src": "images/flash/16-spark-9.webp",
+   "x": 74.351,
+   "y": 11.453,
+   "w": 7.269,
+   "area": 998,
+   "welded": false
+  },
+  {
+   "name": "spark-53",
+   "src": "images/flash/17-spark-53.webp",
+   "x": 21.703,
+   "y": 61.592,
+   "w": 4.777,
+   "area": 893,
+   "welded": false
+  },
+  {
+   "name": "spark-7",
+   "src": "images/flash/18-spark-7.webp",
+   "x": 65.005,
+   "y": 5.866,
+   "w": 3.427,
+   "area": 882,
+   "welded": false
+  },
+  {
+   "name": "spark-6",
+   "src": "images/flash/19-spark-6.webp",
+   "x": 69.99,
+   "y": 5.726,
+   "w": 4.05,
+   "area": 841,
+   "welded": false
+  },
+  {
+   "name": "spark-48",
+   "src": "images/flash/20-spark-48.webp",
+   "x": 78.92,
+   "y": 57.402,
+   "w": 4.258,
+   "area": 829,
+   "welded": false
+  },
+  {
+   "name": "spark-2",
+   "src": "images/flash/21-spark-2.webp",
+   "x": 36.241,
+   "y": 2.374,
+   "w": 3.842,
+   "area": 826,
+   "welded": false
+  },
+  {
+   "name": "spark-23",
+   "src": "images/flash/22-spark-23.webp",
+   "x": 63.551,
+   "y": 24.162,
+   "w": 5.088,
+   "area": 811,
+   "welded": false
+  },
+  {
+   "name": "spark-21",
+   "src": "images/flash/23-spark-21.webp",
+   "x": 74.039,
+   "y": 21.788,
+   "w": 5.088,
+   "area": 792,
+   "welded": false
+  },
+  {
+   "name": "spark-12",
+   "src": "images/flash/24-spark-12.webp",
+   "x": 61.267,
+   "y": 12.709,
+   "w": 4.777,
+   "area": 772,
+   "welded": false
+  },
+  {
+   "name": "spark-61",
+   "src": "images/flash/25-spark-61.webp",
+   "x": 72.69,
+   "y": 69.413,
+   "w": 4.361,
+   "area": 768,
+   "welded": false
+  },
+  {
+   "name": "spark-44",
+   "src": "images/flash/26-spark-44.webp",
+   "x": 17.653,
+   "y": 48.184,
+   "w": 4.154,
+   "area": 740,
+   "welded": false
+  },
+  {
+   "name": "spark-55",
+   "src": "images/flash/27-spark-55.webp",
+   "x": 1.038,
+   "y": 63.268,
+   "w": 3.842,
+   "area": 711,
+   "welded": false
+  },
+  {
+   "name": "spark-75",
+   "src": "images/flash/28-spark-75.webp",
+   "x": 55.14,
+   "y": 83.24,
+   "w": 6.75,
+   "area": 707,
+   "welded": false
+  },
+  {
+   "name": "spark-17",
+   "src": "images/flash/29-spark-17.webp",
+   "x": 61.267,
+   "y": 18.855,
+   "w": 4.154,
+   "area": 697,
+   "welded": false
+  },
+  {
+   "name": "spark-19",
+   "src": "images/flash/30-spark-19.webp",
+   "x": 79.543,
+   "y": 20.67,
+   "w": 4.154,
+   "area": 687,
+   "welded": false
+  },
+  {
+   "name": "spark-52",
+   "src": "images/flash/31-spark-52.webp",
+   "x": 9.553,
+   "y": 61.592,
+   "w": 4.154,
+   "area": 672,
+   "welded": false
+  },
+  {
+   "name": "spark-34",
+   "src": "images/flash/32-spark-34.webp",
+   "x": 79.647,
+   "y": 35.475,
+   "w": 4.465,
+   "area": 624,
+   "welded": false
+  },
+  {
+   "name": "spark-4",
+   "src": "images/flash/33-spark-4.webp",
+   "x": 76.947,
+   "y": 5.168,
+   "w": 3.115,
+   "area": 619,
+   "welded": false
+  },
+  {
+   "name": "spark-67",
+   "src": "images/flash/34-spark-67.webp",
+   "x": 26.064,
+   "y": 72.486,
+   "w": 3.531,
+   "area": 605,
+   "welded": false
+  },
+  {
+   "name": "spark-66",
+   "src": "images/flash/35-spark-66.webp",
+   "x": 68.432,
+   "y": 72.346,
+   "w": 3.427,
+   "area": 544,
+   "welded": false
+  },
+  {
+   "name": "spark-72",
+   "src": "images/flash/36-spark-72.webp",
+   "x": 92.627,
+   "y": 76.536,
+   "w": 3.219,
+   "area": 492,
+   "welded": false
+  },
+  {
+   "name": "spark-71",
+   "src": "images/flash/37-spark-71.webp",
+   "x": 16.719,
+   "y": 76.117,
+   "w": 2.804,
+   "area": 490,
+   "welded": false
+  },
+  {
+   "name": "spark-5",
+   "src": "images/flash/38-spark-5.webp",
+   "x": 61.267,
+   "y": 5.447,
+   "w": 2.285,
+   "area": 387,
+   "welded": false
+  },
+  {
+   "name": "spark-22",
+   "src": "images/flash/39-spark-22.webp",
+   "x": 6.334,
+   "y": 22.765,
+   "w": 3.011,
+   "area": 366,
+   "welded": false
+  },
+  {
+   "name": "spark-8",
+   "src": "images/flash/40-spark-8.webp",
+   "x": 84.631,
+   "y": 10.754,
+   "w": 3.011,
+   "area": 360,
+   "welded": false
+  },
+  {
+   "name": "spark-14",
+   "src": "images/flash/41-spark-14.webp",
+   "x": 36.137,
+   "y": 15.223,
+   "w": 2.492,
+   "area": 357,
+   "welded": false
+  },
+  {
+   "name": "spark-13",
+   "src": "images/flash/42-spark-13.webp",
+   "x": 7.684,
+   "y": 14.525,
+   "w": 2.181,
+   "area": 352,
+   "welded": false
+  },
+  {
+   "name": "spark-16",
+   "src": "images/flash/43-spark-16.webp",
+   "x": 84.424,
+   "y": 18.436,
+   "w": 3.427,
+   "area": 331,
+   "welded": false
+  },
+  {
+   "name": "spark-50",
+   "src": "images/flash/44-spark-50.webp",
+   "x": 82.035,
+   "y": 60.754,
+   "w": 2.285,
+   "area": 327,
+   "welded": false
+  },
+  {
+   "name": "spark-20",
+   "src": "images/flash/45-spark-20.webp",
+   "x": 36.968,
+   "y": 20.95,
+   "w": 2.492,
+   "area": 306,
+   "welded": false
+  },
+  {
+   "name": "spark-36",
+   "src": "images/flash/46-spark-36.webp",
+   "x": 70.093,
+   "y": 36.173,
+   "w": 2.596,
+   "area": 297,
+   "welded": false
+  },
+  {
+   "name": "spark-38",
+   "src": "images/flash/47-spark-38.webp",
+   "x": 26.687,
+   "y": 37.151,
+   "w": 3.011,
+   "area": 289,
+   "welded": false
+  },
+  {
+   "name": "spark-65",
+   "src": "images/flash/48-spark-65.webp",
+   "x": 31.672,
+   "y": 72.207,
+   "w": 2.492,
+   "area": 276,
+   "welded": false
+  },
+  {
+   "name": "spark-70",
+   "src": "images/flash/49-spark-70.webp",
+   "x": 34.372,
+   "y": 74.581,
+   "w": 2.596,
+   "area": 274,
+   "welded": false
+  },
+  {
+   "name": "spark-51",
+   "src": "images/flash/50-spark-51.webp",
+   "x": 59.502,
+   "y": 61.034,
+   "w": 1.35,
+   "area": 260,
+   "welded": false
+  },
+  {
+   "name": "spark-37",
+   "src": "images/flash/51-spark-37.webp",
+   "x": 62.617,
+   "y": 36.732,
+   "w": 2.492,
+   "area": 259,
+   "welded": false
+  },
+  {
+   "name": "spark-40",
+   "src": "images/flash/52-spark-40.webp",
+   "x": 23.157,
+   "y": 40.084,
+   "w": 2.285,
+   "area": 244,
+   "welded": false
+  },
+  {
+   "name": "spark-43",
+   "src": "images/flash/53-spark-43.webp",
+   "x": 12.357,
+   "y": 43.436,
+   "w": 2.077,
+   "area": 236,
+   "welded": false
+  },
+  {
+   "name": "spark-76",
+   "src": "images/flash/54-spark-76.webp",
+   "x": 13.707,
+   "y": 83.38,
+   "w": 2.908,
+   "area": 231,
+   "welded": false
+  },
+  {
+   "name": "spark-3",
+   "src": "images/flash/55-spark-3.webp",
+   "x": 67.913,
+   "y": 3.631,
+   "w": 2.077,
+   "area": 224,
+   "welded": false
+  },
+  {
+   "name": "spark-10",
+   "src": "images/flash/56-spark-10.webp",
+   "x": 82.451,
+   "y": 11.872,
+   "w": 1.973,
+   "area": 202,
+   "welded": false
+  },
+  {
+   "name": "spark-60",
+   "src": "images/flash/57-spark-60.webp",
+   "x": 23.676,
+   "y": 69.134,
+   "w": 1.973,
+   "area": 190,
+   "welded": false
+  },
+  {
+   "name": "spark-28",
+   "src": "images/flash/58-spark-28.webp",
+   "x": 6.646,
+   "y": 27.514,
+   "w": 1.454,
+   "area": 186,
+   "welded": false
+  },
+  {
+   "name": "spark-1",
+   "src": "images/flash/59-spark-1.webp",
+   "x": 32.503,
+   "y": 1.397,
+   "w": 2.596,
+   "area": 155,
+   "welded": false
+  },
+  {
+   "name": "spark-25",
+   "src": "images/flash/60-spark-25.webp",
+   "x": 38.733,
+   "y": 24.441,
+   "w": 1.35,
+   "area": 152,
+   "welded": false
+  },
+  {
+   "name": "spark-30",
+   "src": "images/flash/61-spark-30.webp",
+   "x": 40.81,
+   "y": 28.492,
+   "w": 1.142,
+   "area": 120,
+   "welded": false
+  }
+ ]
+}

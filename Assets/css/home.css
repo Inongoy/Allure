@@ -1,0 +1,362 @@
+/* =========================================================================
+   ALLURE — Home
+   Hero · Statement · Work tease. Three beats, nothing more.
+   ========================================================================= */
+
+/* ------------------------------------------------------------------ hero */
+
+.hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    padding: var(--nav-h) var(--gutter) clamp(3rem, 8vh, 6rem);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
+.hero__video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Grade the footage into the palette: warm, dimmed, slightly abstracted. */
+    filter: saturate(0.75) contrast(1.08) brightness(0.62);
+    transform: scale(1.06);
+    animation: hero-drift 28s var(--ease-in-out) infinite alternate;
+}
+
+/* A slow push-in. It should be felt, not noticed. */
+@keyframes hero-drift {
+    to { transform: scale(1.14) translate3d(-1.5%, -1%, 0); }
+}
+
+/* Readability veil — heaviest where the type sits. */
+.hero__veil {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to top, rgba(11, 10, 10, 0.94) 0%, rgba(11, 10, 10, 0.45) 42%, rgba(11, 10, 10, 0.65) 100%),
+        radial-gradient(120% 80% at 50% 100%, transparent 40%, rgba(11, 10, 10, 0.7) 100%);
+}
+
+/* The breathing ember bloom — one slow heartbeat of heat in the frame. */
+.hero__bloom {
+    position: absolute;
+    left: 50%;
+    bottom: -18%;
+    width: min(90rem, 130vw);
+    aspect-ratio: 1;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle closest-side,
+            rgba(255, 106, 26, 0.20),
+            rgba(232, 65, 44, 0.10) 42%,
+            transparent 70%);
+    animation: bloom-breathe 9s var(--ease-in-out) infinite alternate;
+    will-change: opacity, transform;
+}
+
+@keyframes bloom-breathe {
+    from { opacity: 0.55; transform: translateX(-50%) scale(0.94); }
+    to { opacity: 1; transform: translateX(-50%) scale(1.06); }
+}
+
+.hero__content {
+    width: 100%;
+    max-width: 90rem;
+    margin: 0 auto;
+}
+
+.js .hero__eyebrow {
+    opacity: 0;
+    transform: translateY(1rem);
+    transition: opacity var(--dur-slow) var(--ease-out),
+                transform var(--dur-slow) var(--ease-out);
+}
+
+.hero.is-in .hero__eyebrow {
+    opacity: 1;
+    transform: none;
+}
+
+.hero__title {
+    margin: 1.5rem 0 clamp(2rem, 5vh, 3.5rem);
+    font-size: var(--step-hero);
+    line-height: 0.94;
+    letter-spacing: -0.04em;
+    max-width: 15ch;
+}
+
+/* Line three is the turn — let the serif do the talking. */
+.hero__title .unmask:last-of-type {
+    font-style: italic;
+    font-weight: 300;
+}
+
+.hero__foot {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    flex-wrap: wrap;
+}
+
+.js .hero__foot {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition: opacity var(--dur-slow) var(--ease-out) 600ms,
+                transform var(--dur-slow) var(--ease-out) 600ms;
+}
+
+.hero.is-in .hero__foot {
+    opacity: 1;
+    transform: none;
+}
+
+.hero__note {
+    font-size: var(--step-xs);
+    letter-spacing: 0.06em;
+    line-height: 1.7;
+    text-transform: uppercase;
+}
+
+.hero__scroll {
+    position: absolute;
+    right: var(--gutter);
+    bottom: clamp(3rem, 8vh, 6rem);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: var(--step-xs);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--muted);
+    writing-mode: vertical-rl;
+}
+
+.hero__scroll-line {
+    width: 1px;
+    height: 4rem;
+    background: linear-gradient(var(--ember-orange), transparent);
+    transform-origin: top;
+    animation: scroll-pulse 2.4s var(--ease-in-out) infinite;
+}
+
+@keyframes scroll-pulse {
+    0%, 100% { transform: scaleY(0.35); opacity: 0.4; }
+    50% { transform: scaleY(1); opacity: 1; }
+}
+
+/* ------------------------------------------------------------- statement */
+
+.statement {
+    max-width: 80rem;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.statement__body {
+    margin-top: 2rem;
+    font-size: var(--step-xl);
+    line-height: 1.12;
+    font-weight: 300;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+}
+
+.statement__body em {
+    display: block;
+    color: transparent;
+    background: var(--ember);
+    background-clip: text;
+    -webkit-background-clip: text;
+}
+
+/* ------------------------------------------------------------ work tease */
+
+.tease__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding-bottom: 2.5rem;
+    margin-bottom: clamp(2.5rem, 6vw, 5rem);
+    border-bottom: 1px solid var(--line);
+}
+
+.tease__title {
+    font-size: var(--step-xl);
+    font-style: italic;
+}
+
+.tease__grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: clamp(1rem, 2.5vw, 2.5rem);
+}
+
+/* The tall cover spans both rows; the two squares stack beside it. */
+.cover--tall {
+    grid-row: span 2;
+}
+
+/* ---------------------------------------------------------------- covers */
+
+.cover {
+    display: block;
+    position: relative;
+}
+
+.cover__frame {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    background: var(--surface);
+    aspect-ratio: 4 / 3;
+}
+
+.cover--tall .cover__frame {
+    aspect-ratio: 3 / 4;
+    height: 100%;
+}
+
+.cover__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Blur-up: the LQIP sits behind until the real file decodes. Gated on .js —
+       without it there is no load handler, so the image must start visible. */
+    background-size: cover;
+    background-position: center;
+    /* --px/--py come from the pointer-parallax handler. The 1.08 scale is the
+       headroom that keeps the frame filled while the image drifts. */
+    transform: translate3d(var(--px, 0), var(--py, 0), 0) scale(1.08);
+    filter: saturate(0.85) contrast(1.05);
+    transition: opacity var(--dur-slow) var(--ease-out),
+                transform 900ms var(--ease-out),
+                filter var(--dur) var(--ease-out),
+                scale var(--dur) var(--ease-out);
+}
+
+.js .cover__img {
+    opacity: 0;
+}
+
+.js .cover__img.is-loaded {
+    opacity: 1;
+}
+
+.cover:hover .cover__img {
+    filter: saturate(1) contrast(1.1) brightness(1.05);
+}
+
+/* An ember wash that rises over the frame on approach. */
+.cover__frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(11, 10, 10, 0.85), transparent 55%);
+    opacity: 0.75;
+    transition: opacity var(--dur) var(--ease-out);
+}
+
+.cover:hover .cover__frame::after {
+    opacity: 0.35;
+}
+
+.cover__meta {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: baseline;
+    column-gap: 1rem;
+    padding-top: 1.25rem;
+}
+
+.cover__index {
+    font-size: var(--step-xs);
+    letter-spacing: 0.2em;
+    color: transparent;
+    background: var(--ember);
+    background-clip: text;
+    -webkit-background-clip: text;
+}
+
+.cover__name {
+    font-family: var(--display);
+    font-size: var(--step-m);
+    letter-spacing: -0.02em;
+}
+
+.cover__kind {
+    grid-column: 2;
+    font-size: var(--step-xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------- mobile */
+
+@media (max-width: 900px) {
+    .hero {
+        align-items: flex-end;
+        min-height: 92svh;
+    }
+
+    .hero__title {
+        max-width: none;
+    }
+
+    .hero__scroll {
+        display: none;
+    }
+
+    .tease__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cover--tall {
+        grid-row: auto;
+    }
+
+    .cover--tall .cover__frame {
+        aspect-ratio: 4 / 5;
+    }
+}
+
+/* Motion reduces on mobile — the drifting hero and breathing bloom are the
+   most expensive things on the page and the least visible on a small screen. */
+@media (max-width: 640px) {
+    .hero__video {
+        animation: none;
+        transform: none;
+    }
+
+    .hero__bloom {
+        animation: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero__eyebrow,
+    .hero__foot {
+        opacity: 1;
+        transform: none;
+    }
+
+    .hero__video,
+    .hero__bloom,
+    .hero__scroll-line {
+        animation: none;
+    }
+
+    .cover__img {
+        opacity: 1;
+        transform: none;
+    }
+}

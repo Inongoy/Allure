@@ -1,0 +1,866 @@
+/* =========================================================================
+   ALLURE — design system
+   Tokens, base, and the global systems every page inherits:
+   texture, nav, cursor, buttons, reveals, chapter transitions, footer.
+   ========================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@300;400;500;600&display=swap');
+
+/* ---------------------------------------------------------------- tokens */
+
+:root {
+    /* Palette — ember heat against warm black. Accent is light, never fill. */
+    --base: #0B0A0A;
+    --surface: #161311;
+    --surface-2: #1E1A17;
+    --ink: #F4EFE9;
+    --muted: #8A817C;
+    --line: rgba(244, 239, 233, 0.12);
+
+    --ember-red: #E8412C;
+    --ember-orange: #FF6A1A;
+    --ember-pink: #FF5FA2;
+    --ember: linear-gradient(100deg, var(--ember-red), var(--ember-orange) 55%, var(--ember-pink));
+
+    /* Type */
+    --display: 'Fraunces', 'Bodoni Moda', Georgia, serif;
+    --body: 'Inter', 'Space Grotesk', system-ui, sans-serif;
+
+    /* A fluid scale — display type is a compositional element, so it moves. */
+    --step-hero: clamp(3.2rem, 11vw, 11rem);
+    --step-xl: clamp(2.6rem, 7vw, 6rem);
+    --step-l: clamp(2rem, 4vw, 3.4rem);
+    --step-m: clamp(1.35rem, 2vw, 1.9rem);
+    --step-s: 1.0625rem;
+    --step-xs: 0.8125rem;
+
+    /* Rhythm */
+    --gutter: clamp(1.25rem, 5vw, 6rem);
+    --section: clamp(6rem, 14vh, 12rem);
+    --measure: 62ch;
+
+    /* Motion — patience is the luxury. */
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+    --dur-fast: 260ms;
+    --dur: 720ms;
+    --dur-slow: 1400ms;
+
+    --nav-h: 5.5rem;
+}
+
+/* ------------------------------------------------------------------ base */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    /* The chapter cut owns navigation; never fight it with a scroll jump. */
+    background: var(--base);
+}
+
+body {
+    margin: 0;
+    background: var(--base);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: var(--step-s);
+    line-height: 1.6;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--display);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin: 0;
+    text-wrap: balance;
+}
+
+p {
+    margin: 0;
+    text-wrap: pretty;
+}
+
+img,
+video {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+::selection {
+    background: var(--ember-red);
+    color: var(--ink);
+}
+
+:focus-visible {
+    outline: 2px solid var(--ember-orange);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+.u-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Skip link — keyboard users land here first. */
+.skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 200;
+    padding: 0.6rem 1rem;
+    background: var(--ink);
+    color: var(--base);
+    font-size: var(--step-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transform: translateY(-200%);
+    transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.skip-link:focus-visible {
+    transform: translateY(0);
+}
+
+/* --------------------------------------------------- editorial primitives */
+
+.eyebrow {
+    font-size: var(--step-xs);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+/* The one place ember behaves as a fill: hairline-thin, so it still reads as light. */
+.eyebrow--ember {
+    color: transparent;
+    background: var(--ember);
+    background-clip: text;
+    -webkit-background-clip: text;
+}
+
+.lede {
+    font-size: var(--step-m);
+    line-height: 1.45;
+    max-width: var(--measure);
+    color: var(--ink);
+    font-weight: 300;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.italic-serif {
+    font-family: var(--display);
+    font-style: italic;
+    font-weight: 300;
+}
+
+.rule {
+    height: 1px;
+    border: 0;
+    background: var(--line);
+    margin: 0;
+}
+
+.section {
+    padding: var(--section) var(--gutter);
+    position: relative;
+}
+
+/* Hand-drawn underline — controlled chaos, used sparingly on one word.
+   Inside an .unmask, nest it one level deeper than the animating span
+   (`<span class="unmask"><span><span class="scribble">`): the unmask's direct
+   child is forced to display:block, and a block scribble stretches the mark
+   across the whole line instead of hugging the word. */
+.scribble {
+    position: relative;
+    display: inline-block;
+    /* Headlines run tight leading (0.94), which pulls the inline box *above* the
+       baseline — a mark hung off the box bottom would strike through the word.
+       Reset the leading and pad, so the box bottom clears the glyphs. */
+    line-height: 1;
+    padding-bottom: 0.2em;
+}
+
+.scribble::after {
+    content: '';
+    position: absolute;
+    left: -2%;
+    right: -2%;
+    bottom: 0;
+    height: 0.3em;
+    background: var(--ember);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cpath d='M3 17c48-9 104-12 152-9 34 2 70 7 103 2' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M18 22c62-7 132-10 196-5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cpath d='M3 17c48-9 104-12 152-9 34 2 70 7 103 2' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M18 22c62-7 132-10 196-5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+    transform-origin: left;
+    transition: transform var(--dur-slow) var(--ease-out) 300ms;
+}
+
+.js .scribble::after {
+    transform: scaleX(0);
+}
+
+/* .is-in may land on an ancestor (a revealed section) or on the mark itself
+   (static copy that should just render drawn) — both must draw it. */
+.js .reveal.is-in .scribble::after,
+.js .is-in .scribble::after,
+.js .scribble.is-in::after {
+    transform: scaleX(1);
+}
+
+/* --------------------------------------------------------- hero backdrop */
+
+/* Shared by every page hero except Home (which runs video) and the project
+   detail page (which owns its own full-bleed frame). Drop `.hero-media` +
+   `.hero-veil` as the first children of a hero that is `position: relative`
+   and `isolation: isolate`, and the type keeps its contrast for free.
+
+   Layering inside the hero's stacking context:
+     -3  image   -2  veil   -1  ember bloom   0+  content */
+
+.hero-media,
+.hero-veil {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.hero-media {
+    z-index: -3;
+    overflow: hidden;
+}
+
+.hero-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Graded into the palette: desaturated, dimmed, pushed back to atmosphere. */
+    filter: saturate(0.7) contrast(1.06) brightness(0.5);
+    transform: scale(1.05);
+}
+
+/* Heaviest at the bottom, where the headline lands. The bottom stop is fully
+   opaque on purpose: at 0.96 the image still bled 4% past the section edge and
+   left a visible seam against the next section. */
+.hero-veil {
+    z-index: -2;
+    background:
+        linear-gradient(to top,
+            rgba(11, 10, 10, 1) 0%,
+            rgba(11, 10, 10, 0.7) 45%,
+            rgba(11, 10, 10, 0.84) 100%),
+        radial-gradient(130% 90% at 25% 100%, transparent 28%, rgba(11, 10, 10, 0.75) 100%);
+}
+
+/* ------------------------------------------------------- texture + light */
+
+/* Global film grain. Fixed, pointer-transparent, sits above everything. */
+.grain {
+    position: fixed;
+    inset: -50%;
+    z-index: 90;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grain-shift 900ms steps(3) infinite;
+    will-change: transform;
+}
+
+@keyframes grain-shift {
+    0% { transform: translate(0, 0); }
+    33% { transform: translate(-2%, 1%); }
+    66% { transform: translate(1%, -2%); }
+    100% { transform: translate(0, 0); }
+}
+
+/* Ambient ember cursor glow — one restrained light following the pointer. */
+.ember-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 34rem;
+    height: 34rem;
+    z-index: 1;
+    pointer-events: none;
+    border-radius: 50%;
+    opacity: 0;
+    background: radial-gradient(circle closest-side,
+            rgba(232, 65, 44, 0.16),
+            rgba(255, 106, 26, 0.08) 45%,
+            transparent 72%);
+    transform: translate3d(var(--cx, 50vw), var(--cy, 50vh), 0) translate(-50%, -50%);
+    transition: opacity 900ms var(--ease-out);
+    will-change: transform;
+}
+
+.ember-cursor.is-lit {
+    opacity: 1;
+}
+
+/* --------------------------------------------------------- chapter loader */
+
+/* Only ever shown when JS is there to lift it — otherwise it is a black screen
+   with no exit. Markup stays in the page; CSS decides whether it exists. */
+.chapter {
+    display: none;
+}
+
+.js .chapter {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    display: grid;
+    place-items: center;
+    background: var(--base);
+    /* The curtain lifts; it never fades to a blank flash. */
+    transition: transform var(--dur-slow) var(--ease-in-out),
+                visibility 0s linear var(--dur-slow);
+}
+
+.chapter.is-lifted {
+    transform: translateY(-101%);
+    visibility: hidden;
+}
+
+/* The ALLURE script mark (images/opt/logo-950.webp, from ALLURE_G.PNG) — the same
+   light logo the nav and footer use, blown up HUGE to fill the curtain. The `108vh`
+   term keeps it from overflowing the height on short/wide screens (the logo is
+   ~1.68:1, so 108vh of width ≈ 64vh of height), and it is capped near the master's
+   own resolution so it never turns to mush. */
+.chapter__mark {
+    width: min(92vw, 108vh, 1150px);
+    height: auto;
+    opacity: 0;
+    animation: chapter-in 1500ms var(--ease-out) forwards;
+}
+
+.chapter__line {
+    position: absolute;
+    bottom: 22%;
+    left: 50%;
+    width: min(28rem, 60vw);
+    height: 1px;
+    transform: translateX(-50%) scaleX(0);
+    transform-origin: center;
+    background: var(--ember);
+    animation: chapter-line 1600ms var(--ease-out) 200ms forwards;
+}
+
+@keyframes chapter-in {
+    from { opacity: 0; transform: scale(1.06); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes chapter-line {
+    to { transform: translateX(-50%) scaleX(1); }
+}
+
+/* ------------------------------------------------------------------- nav */
+
+/* NOTE: the recede animates `top`, not `transform`, and must stay that way.
+   A transformed ancestor becomes the containing block for its position:fixed
+   descendants — and the mobile menu sheet inside this bar is position:fixed.
+   With a transform here (even translateY(0)), the sheet would size and offset
+   itself against the 5.5rem nav bar instead of the viewport, and leak into view
+   instead of hiding off-screen. */
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    height: var(--nav-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--gutter);
+    transition: top var(--dur) var(--ease-out),
+                background-color var(--dur) var(--ease-out),
+                backdrop-filter var(--dur) var(--ease-out);
+}
+
+.nav.is-hidden {
+    top: calc(-1 * var(--nav-h));
+}
+
+/* Keep the brand and the toggle above the open sheet — the toggle is the only
+   way back out of it. */
+.nav__logo,
+.nav__toggle {
+    position: relative;
+    z-index: 2;
+}
+
+.nav.is-stuck {
+    background: rgba(11, 10, 10, 0.55);
+    backdrop-filter: blur(14px) saturate(1.1);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+    border-bottom: 1px solid var(--line);
+}
+
+.nav__logo {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    flex: none;
+}
+
+/* Sits beside the script mark. Small, letterspaced and quiet — the wordmark is the
+   voice; this only says what it is. */
+.nav__logo-sub {
+    font-size: 0.6rem;
+    line-height: 1.35;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-left: 0.85rem;
+    border-left: 1px solid var(--line);
+    white-space: nowrap;
+    transition: color var(--dur-fast) var(--ease-out);
+}
+
+.nav__logo:hover .nav__logo-sub {
+    color: var(--ink);
+}
+
+/* Sized by width, not height: it is a fine-hairline script, and the swashes make
+   the artwork much wider than the letterforms are tall — height-sizing shrinks the
+   readable part to nothing. */
+.nav__logo img {
+    display: block;
+    width: clamp(6.5rem, 8.5vw, 8.5rem);
+    height: auto;
+    /* Hairline strokes over a moving hero video lose their edges — this buys the
+       contrast back without laying a box behind the mark. */
+    filter: drop-shadow(0 1px 10px rgba(0, 0, 0, 0.55));
+    transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.nav__logo:hover img {
+    opacity: 0.75;
+}
+
+.nav__links {
+    display: flex;
+    gap: clamp(1.25rem, 2.6vw, 2.75rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+}
+
+.nav__link {
+    font-size: var(--step-xs);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    position: relative;
+    padding: 0.4rem 0;
+    transition: color var(--dur-fast) var(--ease-out);
+}
+
+.nav__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--ember);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--dur) var(--ease-out);
+}
+
+.nav__link:hover,
+.nav__link[aria-current='page'] {
+    color: var(--ink);
+}
+
+.nav__link:hover::after,
+.nav__link[aria-current='page']::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.nav__toggle {
+    display: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    background: none;
+    border: 0;
+    padding: 0.6rem;
+    cursor: pointer;
+    color: var(--ink);
+}
+
+.nav__toggle span {
+    display: block;
+    height: 1px;
+    background: currentColor;
+    margin: 0.4rem 0;
+    transition: transform var(--dur-fast) var(--ease-out),
+                opacity var(--dur-fast) var(--ease-out);
+}
+
+.nav.is-open .nav__toggle span:nth-child(1) {
+    transform: translateY(0.41rem) rotate(45deg);
+}
+
+.nav.is-open .nav__toggle span:nth-child(2) {
+    opacity: 0;
+}
+
+.nav.is-open .nav__toggle span:nth-child(3) {
+    transform: translateY(-0.41rem) rotate(-45deg);
+}
+
+/* --------------------------------------------------------------- buttons */
+
+/* The magnetic CTA. Kept rare on purpose — only Send and View Work get it. */
+.cta {
+    --pull-x: 0px;
+    --pull-y: 0px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 2rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: var(--step-xs);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    isolation: isolate;
+    overflow: hidden;
+    transform: translate3d(var(--pull-x), var(--pull-y), 0);
+    transition: transform var(--dur) var(--ease-out),
+                border-color var(--dur-fast) var(--ease-out),
+                color var(--dur-fast) var(--ease-out);
+}
+
+.cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--ember);
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity var(--dur) var(--ease-out),
+                transform var(--dur) var(--ease-out);
+}
+
+.cta:hover {
+    border-color: transparent;
+}
+
+.cta:hover::before {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.cta__arrow {
+    transition: transform var(--dur) var(--ease-out);
+}
+
+.cta:hover .cta__arrow {
+    transform: translateX(0.3rem);
+}
+
+.cta[disabled] {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Quiet text link with an ember rule that draws in on hover. */
+.link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: var(--step-xs);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--line);
+    transition: border-color var(--dur) var(--ease-out);
+}
+
+.link:hover {
+    border-color: var(--ember-orange);
+}
+
+.link span {
+    transition: transform var(--dur) var(--ease-out);
+}
+
+.link:hover span {
+    transform: translateX(0.35rem);
+}
+
+/* --------------------------------------------------------- reveal system */
+
+/* PROGRESSIVE ENHANCEMENT
+   Every "starts hidden, animates in" state is gated behind .js, which the inline
+   head script sets before first paint. Without JS the observer never runs, so an
+   ungated opacity:0 would leave a blank black page — the one thing the site must
+   never do. No JS = no motion, all content. */
+
+.js .reveal {
+    opacity: 0;
+    transform: translateY(2rem);
+    transition: opacity var(--dur-slow) var(--ease-out),
+                transform var(--dur-slow) var(--ease-out);
+}
+
+.js .reveal.is-in {
+    opacity: 1;
+    transform: none;
+}
+
+/* Line-by-line unmask for display type. Each line rides up behind its own edge.
+
+   The padding/negative-margin pair is load-bearing. overflow:hidden clips at the
+   padding edge, and at 0.92 leading the line box is SHORTER than the glyphs — so
+   without the padding the mask shears the descenders off ("Midniɡht", "aɡency").
+   The padding reopens that space; the equal negative margin gives back the layout
+   height, so the leading stays as tight as it looks. */
+.unmask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.2em;
+    margin-bottom: -0.2em;
+}
+
+.js .unmask > span {
+    display: block;
+    /* Must clear the padding too, or the line peeks into it while "hidden". */
+    transform: translateY(calc(105% + 0.25em));
+    transition: transform 1500ms var(--ease-out);
+}
+
+.js .is-in .unmask > span,
+.js .unmask.is-in > span {
+    transform: translateY(0);
+}
+
+.unmask:nth-of-type(2) > span { transition-delay: 110ms; }
+.unmask:nth-of-type(3) > span { transition-delay: 220ms; }
+
+/* ---------------------------------------------------------------- footer */
+
+.footer {
+    padding: var(--section) var(--gutter) 2.5rem;
+    border-top: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+}
+
+.footer__grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+}
+
+.footer__tagline {
+    font-family: var(--display);
+    font-size: var(--step-l);
+    line-height: 1.15;
+    font-weight: 300;
+    max-width: 16ch;
+}
+
+.footer__col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.footer__col a {
+    font-size: var(--step-xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    width: fit-content;
+    transition: color var(--dur-fast) var(--ease-out);
+}
+
+.footer__col a:hover {
+    color: var(--ink);
+}
+
+/* The wordmark, oversized — the last frame of the film. Sized by width, and
+   capped: the script is 1.68:1, so a full-bleed mark would be ~740px tall and
+   swallow the footer. 30rem keeps its height close to the type it replaced. */
+.footer__mark {
+    display: block;
+    width: min(100%, 46rem);
+    height: auto;
+    /* The artwork carries its own swash margins, so it needs less breathing room
+       above it than the tightly-cropped type it replaced. */
+    margin-top: clamp(1.5rem, 4vw, 3rem);
+    margin-left: -1.5%;
+    /* A ghost. It closes the page; it does not shout. */
+    opacity: 0.16;
+    user-select: none;
+    pointer-events: none;
+}
+
+.footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-size: var(--step-xs);
+    letter-spacing: 0.1em;
+    color: var(--muted);
+}
+
+/* ------------------------------------------------------ chapter cut (VT) */
+
+/* Cross-document View Transitions: navigation reads as a film cut, not a reload. */
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root) {
+    animation: cut-out 420ms var(--ease-in-out) both;
+}
+
+::view-transition-new(root) {
+    animation: cut-in 620ms var(--ease-out) both;
+}
+
+@keyframes cut-out {
+    to { opacity: 0; transform: scale(0.985); filter: brightness(1.6) saturate(1.4); }
+}
+
+@keyframes cut-in {
+    from { opacity: 0; transform: scale(1.015); }
+}
+
+/* A shared name on a cover makes it expand across the cut into the next page. */
+.vt-cover {
+    view-transition-name: cover;
+}
+
+/* --------------------------------------------------------------- mobile */
+
+@media (max-width: 900px) {
+    /* Same containing-block trap as `transform` (see the .nav note above):
+       backdrop-filter ALSO makes .nav the containing block for its position:fixed
+       descendants. The menu sheet below is fixed and lives inside .nav — leave the
+       blur on and, the moment the bar goes .is-stuck, the sheet sizes itself to the
+       5.5rem bar instead of the viewport and opens as a useless sliver.
+       On mobile the frost is worth nothing anyway: use a solid fill. */
+    .nav.is-stuck {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: rgba(11, 10, 10, 0.94);
+    }
+
+    .nav__toggle {
+        display: block;
+    }
+
+    .nav__links {
+        position: fixed;
+        inset: 0;
+        flex-direction: column;
+        justify-content: center;
+        gap: 2rem;
+        background: rgba(11, 10, 10, 0.96);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        transform: translateY(-100%);
+        transition: transform var(--dur) var(--ease-in-out);
+    }
+
+    .nav.is-open .nav__links {
+        transform: translateY(0);
+    }
+
+    .nav__link {
+        font-size: 1.25rem;
+    }
+
+    .nav .cta {
+        display: none;
+    }
+
+    .footer__grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* The cursor glow is a pointer affordance; there is no pointer here. */
+    .ember-cursor {
+        display: none;
+    }
+}
+
+/* ------------------------------------------------------- reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    /* Content must arrive, not just arrive instantly — never leave it hidden. */
+    .reveal,
+    .unmask > span {
+        opacity: 1;
+        transform: none;
+    }
+
+    .scribble::after {
+        transform: scaleX(1);
+    }
+
+    .grain,
+    .ember-cursor {
+        display: none;
+    }
+
+    @view-transition {
+        navigation: none;
+    }
+}

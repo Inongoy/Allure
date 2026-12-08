@@ -1,268 +1,415 @@
-:root {
-      --bg: #000000;
-      --text: #E6E3D8;
-      --border: #E6E3D8;
-      --grid-gap: 1px;
-      /* Changed to use gap for borders or borders on elements */
+/* =========================================================================
+   ALLURE — Contact
+   The hairline grid from the original page, kept and elevated: the borders
+   ARE the layout. The form is the new tenant inside it.
+   ========================================================================= */
+
+.ct-wrap {
+    padding: calc(var(--nav-h) + 3rem) var(--gutter) var(--section);
+    position: relative;
+    isolation: isolate;
+}
+
+.ct-bloom {
+    position: absolute;
+    top: 5%;
+    left: 50%;
+    width: min(70rem, 110vw);
+    aspect-ratio: 1;
+    z-index: -1;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle closest-side,
+            rgba(232, 65, 44, 0.12),
+            rgba(255, 95, 162, 0.06) 45%,
+            transparent 70%);
+    animation: ct-breathe 11s var(--ease-in-out) infinite alternate;
+}
+
+@keyframes ct-breathe {
+    from { opacity: 0.5; transform: translateX(-50%) scale(0.95); }
+    to { opacity: 1; transform: translateX(-50%) scale(1.05); }
+}
+
+/* The grid: a 1px background showing through the gaps between cells. */
+.ct-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    max-width: 96rem;
+    margin: 0 auto;
+    background: var(--line);
+    border: 1px solid var(--line);
+}
+
+.ct-cell {
+    background: var(--base);
+    padding: clamp(1.5rem, 2.5vw, 2.25rem);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* -- masthead -- */
+
+.ct-head {
+    grid-column: 1 / -1;
+    align-items: center;
+    text-align: center;
+    padding: clamp(3rem, 8vw, 6rem) 1.5rem;
+    overflow: hidden;
+}
+
+/* The cell paints an opaque --base background, so the shared backdrop cannot sit
+   at a negative z-index here (it would hide behind that fill). Re-stack above it
+   instead, and keep the masthead type on top. */
+.ct-head .hero-media {
+    z-index: 0;
+}
+
+.ct-head .hero-veil {
+    z-index: 1;
+    /* This headline is centred, not bottom-left, so the veil has to hold the
+       middle of the frame too — not just the lower edge. */
+    background:
+        linear-gradient(to top,
+            rgba(11, 10, 10, 0.92) 0%,
+            rgba(11, 10, 10, 0.72) 50%,
+            rgba(11, 10, 10, 0.9) 100%),
+        radial-gradient(70% 70% at 50% 50%, rgba(11, 10, 10, 0.62), transparent 75%);
+}
+
+.ct-head > p,
+.ct-head > h1 {
+    position: relative;
+    z-index: 2;
+}
+
+.ct-head h1 {
+    font-size: var(--step-hero);
+    line-height: 0.92;
+    margin: 1.25rem 0 1rem;
+}
+
+.ct-head h1 em {
+    font-style: italic;
+}
+
+.ct-head p {
+    color: var(--muted);
+    font-size: var(--step-xs);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+/* -- detail cards -- */
+
+.ct-card {
+    grid-column: span 1;
+    min-height: 13rem;
+    justify-content: space-between;
+    gap: 2rem;
+    transition: background-color var(--dur) var(--ease-out);
+}
+
+.ct-card:hover {
+    background: var(--surface);
+}
+
+.ct-card__label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: var(--step-xs);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.ct-card__arrow {
+    transition: transform var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+}
+
+.ct-card:hover .ct-card__arrow {
+    transform: translateX(0.3rem);
+    color: var(--ember-orange);
+}
+
+/* These are spans (they sit inside an <a>), so they must be made block —
+   left inline, the value and its note run together on one line. */
+.ct-card__value {
+    display: block;
+    font-family: var(--display);
+    font-size: var(--step-m);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.ct-card__note {
+    display: block;
+    margin-top: 0.6rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+/* -- the form cell -- */
+
+.ct-form-cell {
+    grid-column: span 3;
+    padding: clamp(2rem, 4vw, 3.5rem);
+    gap: 2rem;
+}
+
+.ct-aside {
+    grid-column: span 1;
+    justify-content: space-between;
+    gap: 2.5rem;
+    padding: clamp(2rem, 4vw, 3rem);
+}
+
+.ct-aside__serif {
+    font-family: var(--display);
+    font-size: var(--step-l);
+    font-style: italic;
+    line-height: 1.15;
+}
+
+.ct-aside__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.ct-aside__list a {
+    font-size: var(--step-xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color var(--dur-fast) var(--ease-out);
+}
+
+.ct-aside__list a:hover {
+    color: var(--ink);
+}
+
+/* -------------------------------------------------------------- the form */
+
+.ct-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem;
+}
+
+.ct-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    position: relative;
+}
+
+.ct-field--full {
+    grid-column: 1 / -1;
+}
+
+.ct-field label {
+    font-size: var(--step-xs);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color var(--dur-fast) var(--ease-out);
+}
+
+.ct-field:focus-within label {
+    color: var(--ink);
+}
+
+/* Inputs are a single rule of light — no boxes. */
+.ct-field input,
+.ct-field textarea {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 0.75rem 0;
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: var(--step-m);
+    font-weight: 300;
+    resize: vertical;
+    transition: border-color var(--dur) var(--ease-out);
+}
+
+.ct-field input::placeholder,
+.ct-field textarea::placeholder {
+    color: rgba(138, 129, 124, 0.5);
+}
+
+.ct-field input:focus,
+.ct-field textarea:focus {
+    outline: none;
+    border-bottom-color: transparent;
+}
+
+/* The ember rule that draws in under the focused field. */
+.ct-field::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--ember);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur) var(--ease-out);
+    pointer-events: none;
+}
+
+.ct-field:focus-within::after {
+    transform: scaleX(1);
+}
+
+/* Invalid only after a submit attempt — never punish mid-typing. */
+.ct-form.is-validated .ct-field input:invalid,
+.ct-form.is-validated .ct-field textarea:invalid {
+    border-bottom-color: var(--ember-red);
+}
+
+.ct-error {
+    font-size: 0.75rem;
+    color: var(--ember-red);
+    letter-spacing: 0.04em;
+    min-height: 1em;
+}
+
+/* The honeypot. Hidden from humans and from screen readers, visible to bots. */
+.ct-pot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.ct-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+}
+
+/* -- send states -- */
+
+.ct-status {
+    font-size: var(--step-xs);
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    opacity: 0;
+    transform: translateY(0.4rem);
+    transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
+    max-width: 32ch;
+    line-height: 1.5;
+}
+
+.ct-status.is-shown {
+    opacity: 1;
+    transform: none;
+}
+
+.ct-status.is-error {
+    color: var(--ember-red);
+    text-transform: none;
+    letter-spacing: 0.02em;
+}
+
+.ct-status.is-sent {
+    color: transparent;
+    background: var(--ember);
+    background-clip: text;
+    -webkit-background-clip: text;
+}
+
+/* Sending: the button breathes rather than spins. */
+.cta.is-sending {
+    pointer-events: none;
+    opacity: 0.75;
+}
+
+.cta.is-sending::before {
+    opacity: 1;
+    transform: scale(1);
+    animation: send-pulse 1.2s var(--ease-in-out) infinite;
+}
+
+@keyframes send-pulse {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+}
+
+.cta.is-sent::before {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* --------------------------------------------------------------- mobile */
+
+@media (max-width: 1100px) {
+    .ct-form-cell {
+        grid-column: 1 / -1;
     }
 
-    * {
-      box-sizing: border-box;
+    .ct-aside {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: flex-end;
+        flex-wrap: wrap;
     }
+}
 
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: 'Inter', sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow-x: hidden;
-    }
-
-    /* Outer Container */
-    .wrapper {
-      width: 100%;
-      max-width: 1400px;
-      /* Large width for the grand feel */
-      padding: 2rem;
-      position: relative;
-    }
-
-    /* Main Grid Border Container */
-    .grid-container {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border: 1px solid var(--border);
-      background: var(--border);
-      /* Background is border color, gaps make lines */
-      gap: 1px;
-    }
-
-    .grid-item {
-      background: var(--bg);
-      padding: 1.5rem;
-      min-height: 200px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-    }
-
-    /* Header Section */
-    .header-bar {
-      grid-column: span 4;
-      min-height: 60px;
-      padding: 0.75rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--bg);
-    }
-
-    .menu-icon,
-    .search-icon {
-      width: 24px;
-      height: 24px;
-      cursor: pointer;
-    }
-
-    .menu-lines {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .line {
-      width: 100%;
-      height: 2px;
-      background: var(--text);
-    }
-
-
-    /* Big Title */
-    .hero-title {
-      grid-column: span 4;
-      background: var(--bg);
-      padding: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      min-height: 180px;
-      /* Ensure enough height for the big text */
-    }
-
-    h1 {
-      margin: 0;
-      font-family: 'Archivo Black', sans-serif;
-      font-size: clamp(2.5rem, 10vw, 10rem);
-      line-height: 1.1;
-      /* Better vertical alignment */
-      text-transform: uppercase;
-      text-align: center;
-      letter-spacing: -0.04em;
-      white-space: normal;
-      /* Allow wrapping on smaller screens */
-      word-wrap: break-word;
-      padding: 0 1rem;
-      /* Add horizontal padding to prevent cutoff */
-    }
-
-    /* Contact Detail Cards */
-    .detail-card {
-      grid-column: span 1;
-    }
-
-    .label-row {
-      display: flex;
-      justify-content: space-between;
-      width: 100%;
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 2rem;
-    }
-
-    .arrow {
-      font-weight: 300;
-    }
-
-    .content-main {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .icon-large {
-      width: 48px;
-      height: 48px;
-    }
-
-    .detail-text {
-      font-size: 1.1rem;
-      font-weight: 500;
-      margin: 0;
-    }
-
-    .sub-text {
-      font-size: 0.65rem;
-      color: #555;
-      max-width: 150px;
-      line-height: 1.4;
-      margin-top: auto;
-    }
-
-    /* Bottom Sections */
-    .bottom-left {
-      grid-column: span 2;
-      padding: 2rem;
-    }
-
-    .bottom-right {
-      grid-column: span 2;
-      padding: 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-    }
-
-    .section-title {
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      margin-bottom: 2rem;
-      display: block;
-    }
-
-    .social-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-    .gmail-link {
-      font-size: 0.75rem;
-      margin-left: 0.5rem;
-      color: var(--text);
-      text-decoration: underline;
-    }
-
-    .social-link {
-      font-family: 'Inter', sans-serif;
-      font-size: 1rem;
-      font-weight: 500;
-      text-decoration: none;
-      color: var(--text);
-      display: block;
-    }
-
-    .social-link span {
-      color: #666;
-      font-weight: 400;
-    }
-
-    .serif-display {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.5rem;
-      line-height: 1;
-      font-style: italic;
-      font-weight: 600;
-    }
-
-    .address-block {
-      text-align: right;
-    }
-
-    .logo-star {
-      position: fixed;
-      bottom: 30px;
-      right: 30px;
-      width: 40px;
-      height: 40px;
-    }
-
-    /* Responsive */
-    @media (max-width: 900px) {
-      .grid-container {
+@media (max-width: 900px) {
+    .ct-grid {
         grid-template-columns: repeat(2, 1fr);
-      }
-
-      .header-bar,
-      .hero-title,
-      .bottom-left,
-      .bottom-right {
-        grid-column: span 2;
-      }
     }
 
-    @media (max-width: 600px) {
-      .grid-container {
-        grid-template-columns: 1fr;
-      }
-
-      .header-bar,
-      .hero-title,
-      .detail-card,
-      .bottom-left,
-      .bottom-right {
+    .ct-card {
         grid-column: span 1;
-      }
+    }
+}
 
-      h1 {
-        font-size: 15vw;
-      }
+@media (max-width: 600px) {
+    .ct-grid {
+        grid-template-columns: 1fr;
+    }
 
-      .bottom-right {
+    .ct-card,
+    .ct-form-cell,
+    .ct-aside {
+        grid-column: 1 / -1;
+    }
+
+    .ct-form {
+        grid-template-columns: 1fr;
+    }
+
+    .ct-aside {
         flex-direction: column;
         align-items: flex-start;
-        gap: 2rem;
-      }
-
-      .address-block {
-        text-align: left;
-      }
     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ct-bloom {
+        animation: none;
+    }
+
+    .cta.is-sending::before {
+        animation: none;
+    }
+}

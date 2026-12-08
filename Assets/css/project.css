@@ -1,0 +1,377 @@
+/* =========================================================================
+   ALLURE — Project detail
+   A designed magazine story, not a case-study template.
+   ========================================================================= */
+
+/* ------------------------------------------------------------------ hero */
+
+.pj-hero {
+    position: relative;
+    min-height: 92svh;
+    display: flex;
+    align-items: flex-end;
+    padding: var(--nav-h) var(--gutter) clamp(3rem, 8vh, 6rem);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.pj-hero__img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.8) contrast(1.05) brightness(0.6);
+    transform: scale(1.05);
+}
+
+.pj-hero__veil {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top,
+            rgba(11, 10, 10, 0.95) 0%,
+            rgba(11, 10, 10, 0.35) 55%,
+            rgba(11, 10, 10, 0.7) 100%);
+}
+
+.pj-hero__title {
+    font-size: var(--step-hero);
+    line-height: 0.92;
+    margin: 1.25rem 0 2rem;
+}
+
+.pj-hero__title em {
+    font-style: italic;
+    display: block;
+}
+
+/* The credit strip — the masthead of the story. */
+.pj-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(1.5rem, 5vw, 4rem);
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+}
+
+.pj-facts div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.pj-facts dt,
+.pj-facts .pj-facts__k {
+    font-size: var(--step-xs);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.pj-facts dd,
+.pj-facts .pj-facts__v {
+    margin: 0;
+    font-family: var(--display);
+    font-size: var(--step-m);
+}
+
+/* --------------------------------------------------------------- prose */
+
+.pj-section {
+    padding: clamp(4.5rem, 11vh, 9rem) var(--gutter);
+    border-top: 1px solid var(--line);
+}
+
+/* Two columns: a sticky label rail, and the story. */
+.pj-split {
+    display: grid;
+    grid-template-columns: 3fr 8fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    max-width: 96rem;
+    margin: 0 auto;
+}
+
+.pj-split__label {
+    position: sticky;
+    top: calc(var(--nav-h) + 1.5rem);
+    align-self: start;
+}
+
+.pj-split__label h2 {
+    font-size: var(--step-l);
+    font-style: italic;
+    margin-top: 0.75rem;
+}
+
+.pj-prose p + p {
+    margin-top: 1.5rem;
+}
+
+.pj-prose p {
+    max-width: var(--measure);
+    color: var(--muted);
+    font-size: var(--step-m);
+    line-height: 1.6;
+}
+
+/* The lead paragraph carries the weight; the rest supports it. */
+.pj-prose p.pj-lead {
+    color: var(--ink);
+    font-family: var(--display);
+    font-size: var(--step-l);
+    line-height: 1.25;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+}
+
+/* A pulled quote — the only place the ember gradient sets type this large. */
+.pj-quote {
+    max-width: 80rem;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.pj-quote blockquote {
+    margin: 1.5rem 0 0;
+    font-family: var(--display);
+    font-size: var(--step-xl);
+    line-height: 1.15;
+    font-weight: 300;
+    font-style: italic;
+    letter-spacing: -0.025em;
+    color: transparent;
+    background: var(--ember);
+    background-clip: text;
+    -webkit-background-clip: text;
+    text-wrap: balance;
+}
+
+.pj-quote figcaption {
+    margin-top: 2rem;
+    font-size: var(--step-xs);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+/* ---------------------------------------------------------------- lists */
+
+.pj-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: step;
+}
+
+.pj-list li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    gap: 1.5rem;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.pj-list li::before {
+    content: '0' counter(step);
+    font-size: var(--step-xs);
+    letter-spacing: 0.2em;
+    color: transparent;
+    background: var(--ember);
+    background-clip: text;
+    -webkit-background-clip: text;
+    padding-top: 0.4em;
+}
+
+.pj-list h3 {
+    font-size: var(--step-m);
+    margin-bottom: 0.5rem;
+}
+
+.pj-list p {
+    color: var(--muted);
+    max-width: 52ch;
+}
+
+/* ------------------------------------------------------------- deliverables */
+
+.pj-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.pj-chips li {
+    font-size: var(--step-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    transition: border-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+}
+
+.pj-chips li:hover {
+    border-color: var(--ember-orange);
+    color: var(--ink);
+}
+
+/* -------------------------------------------------------------- gallery */
+
+/* An editorial spread, not a grid of thumbnails: sizes and offsets vary. */
+.pj-gallery {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: clamp(1rem, 2.5vw, 2rem);
+    padding: clamp(4rem, 10vh, 8rem) var(--gutter);
+    border-top: 1px solid var(--line);
+}
+
+.pj-gallery figure {
+    margin: 0;
+    overflow: hidden;
+    background: var(--surface);
+}
+
+.pj-gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.04);
+    transition: opacity var(--dur-slow) var(--ease-out),
+                transform 1200ms var(--ease-out);
+}
+
+/* Blur-up is JS-driven; without JS the image must simply be there. */
+.js .pj-gallery img {
+    opacity: 0;
+}
+
+.js .pj-gallery img.is-loaded {
+    opacity: 1;
+}
+
+.pj-gallery figure:hover img {
+    transform: scale(1);
+}
+
+.pj-gallery .g-wide { grid-column: span 8; aspect-ratio: 16 / 10; }
+.pj-gallery .g-tall { grid-column: span 4; aspect-ratio: 3 / 4; }
+.pj-gallery .g-half { grid-column: span 6; aspect-ratio: 4 / 3; }
+.pj-gallery .g-full { grid-column: span 12; aspect-ratio: 21 / 9; }
+
+/* Nudge one frame off the baseline — the intentional imperfection. */
+.pj-gallery .g-offset {
+    transform: translateY(clamp(1rem, 4vw, 3.5rem));
+}
+
+/* ---------------------------------------------------------- motion block */
+
+.pj-motion {
+    padding: clamp(4rem, 10vh, 8rem) var(--gutter);
+    border-top: 1px solid var(--line);
+}
+
+.pj-motion__frame {
+    position: relative;
+    max-width: 96rem;
+    margin: 2.5rem auto 0;
+    overflow: hidden;
+    background: var(--surface);
+    aspect-ratio: 16 / 9;
+}
+
+.pj-motion__frame video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.85) contrast(1.05);
+}
+
+/* -------------------------------------------------------------- results */
+
+.pj-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: clamp(1.5rem, 4vw, 3rem);
+    max-width: 96rem;
+    margin: 3rem auto 0;
+}
+
+.pj-result__n {
+    display: block;
+    font-family: var(--display);
+    font-size: clamp(2.75rem, 6vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: transparent;
+    background: var(--ember);
+    background-clip: text;
+    -webkit-background-clip: text;
+}
+
+.pj-result__k {
+    display: block;
+    margin-top: 0.9rem;
+    font-size: var(--step-xs);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    max-width: 22ch;
+}
+
+/* ----------------------------------------------------------------- next */
+
+.pj-next {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding: clamp(5rem, 12vh, 9rem) var(--gutter);
+    border-top: 1px solid var(--line);
+}
+
+.pj-next__title {
+    font-size: var(--step-xl);
+    font-style: italic;
+}
+
+/* --------------------------------------------------------------- mobile */
+
+@media (max-width: 900px) {
+    .pj-split {
+        grid-template-columns: 1fr;
+    }
+
+    .pj-split__label {
+        position: static;
+    }
+
+    .pj-gallery .g-wide,
+    .pj-gallery .g-tall,
+    .pj-gallery .g-half,
+    .pj-gallery .g-full {
+        grid-column: 1 / -1;
+        aspect-ratio: 4 / 3;
+    }
+
+    .pj-gallery .g-offset {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pj-gallery img {
+        opacity: 1;
+        transform: none;
+    }
+}

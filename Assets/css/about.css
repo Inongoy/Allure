@@ -1,0 +1,250 @@
+/* =========================================================================
+   ALLURE — About
+   A worldview, set as an editorial. Story over bio.
+   ========================================================================= */
+
+.ab-hero {
+    min-height: 72svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: calc(var(--nav-h) + 4rem) var(--gutter) clamp(3rem, 7vw, 5rem);
+    position: relative;
+    isolation: isolate;
+}
+
+.ab-hero__bloom {
+    position: absolute;
+    top: 0;
+    left: 20%;
+    width: min(55rem, 85vw);
+    aspect-ratio: 1;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(circle closest-side,
+            rgba(255, 106, 26, 0.13),
+            rgba(232, 65, 44, 0.06) 45%,
+            transparent 70%);
+    animation: ab-breathe 10s var(--ease-in-out) infinite alternate;
+}
+
+@keyframes ab-breathe {
+    from { opacity: 0.5; transform: scale(0.94); }
+    to { opacity: 1; transform: scale(1.06); }
+}
+
+.ab-hero__title {
+    font-size: var(--step-hero);
+    line-height: 0.92;
+    margin: 1.5rem 0;
+    max-width: 14ch;
+}
+
+.ab-hero__title em {
+    font-style: italic;
+}
+
+/* ------------------------------------------------------------ manifesto */
+
+/* Portrait on one side, the argument on the other. */
+.ab-manifesto {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
+    padding: clamp(4rem, 10vh, 9rem) var(--gutter);
+    border-top: 1px solid var(--line);
+}
+
+.ab-portrait {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    background: var(--surface);
+}
+
+.ab-portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background-size: cover;
+    background-position: center;
+    filter: grayscale(1) contrast(1.15) brightness(0.85);
+    transform: scale(1.05);
+    transition: opacity var(--dur-slow) var(--ease-out),
+                transform 1400ms var(--ease-out),
+                filter var(--dur-slow) var(--ease-out);
+}
+
+/* Blur-up is JS-driven; without JS the image must simply be there. */
+.js .ab-portrait img {
+    opacity: 0;
+}
+
+.js .ab-portrait img.is-loaded {
+    opacity: 1;
+}
+
+/* The colour returns on approach — the ember rim light arriving. */
+.ab-portrait:hover img {
+    filter: grayscale(0) contrast(1.05) brightness(1);
+    transform: scale(1);
+}
+
+.ab-portrait::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 55%, rgba(232, 65, 44, 0.22));
+    mix-blend-mode: screen;
+}
+
+.ab-manifesto__body p {
+    font-size: var(--step-m);
+    line-height: 1.6;
+    color: var(--muted);
+    max-width: var(--measure);
+}
+
+.ab-manifesto__body p + p {
+    margin-top: 1.5rem;
+}
+
+.ab-manifesto__body p:first-of-type {
+    color: var(--ink);
+    font-family: var(--display);
+    font-size: var(--step-l);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+}
+
+/* ------------------------------------------------------------- beliefs */
+
+.ab-beliefs {
+    padding: clamp(4rem, 10vh, 9rem) var(--gutter);
+    border-top: 1px solid var(--line);
+}
+
+/* Four rules, four columns — at 18rem they wrapped 3 + 1 and left an orphan. */
+.ab-beliefs__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+    gap: clamp(2rem, 4vw, 3.5rem);
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+.ab-belief {
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--line);
+    transition: border-color var(--dur-slow) var(--ease-out);
+}
+
+.ab-belief:hover {
+    border-color: var(--ember-red);
+}
+
+.ab-belief__n {
+    font-size: var(--step-xs);
+    letter-spacing: 0.24em;
+    color: transparent;
+    background: var(--ember);
+    background-clip: text;
+    -webkit-background-clip: text;
+}
+
+.ab-belief h3 {
+    font-size: var(--step-m);
+    margin: 1rem 0 0.75rem;
+}
+
+.ab-belief p {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+/* --------------------------------------------------------------- credo */
+
+.ab-credo {
+    padding: clamp(5rem, 13vh, 11rem) var(--gutter);
+    border-top: 1px solid var(--line);
+    text-align: center;
+}
+
+.ab-credo h2 {
+    font-size: var(--step-xl);
+    line-height: 1.12;
+    font-style: italic;
+    max-width: 22ch;
+    margin: 1.5rem auto 0;
+}
+
+/* Block, so the turn lands on its own line instead of orphaning "We". */
+.ab-credo h2 strong {
+    display: block;
+    font-weight: 300;
+    font-style: normal;
+    color: transparent;
+    background: var(--ember);
+    background-clip: text;
+    -webkit-background-clip: text;
+}
+
+/* ---------------------------------------------------------------- crew */
+
+.ab-crew {
+    padding: clamp(4rem, 10vh, 9rem) var(--gutter);
+    border-top: 1px solid var(--line);
+}
+
+.ab-crew__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: clamp(1.5rem, 3vw, 3rem);
+    margin-top: 3rem;
+    list-style: none;
+    padding: 0;
+}
+
+.ab-crew__list li {
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--line);
+}
+
+.ab-crew__role {
+    display: block;
+    font-family: var(--display);
+    font-size: var(--step-m);
+}
+
+.ab-crew__note {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: var(--step-xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+/* -------------------------------------------------------------- mobile */
+
+@media (max-width: 900px) {
+    .ab-manifesto {
+        grid-template-columns: 1fr;
+    }
+
+    .ab-hero__title {
+        max-width: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ab-hero__bloom {
+        animation: none;
+    }
+
+    .ab-portrait img {
+        opacity: 1;
+        transform: none;
+    }
+}

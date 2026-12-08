@@ -1,0 +1,15 @@
+node_modules/
+
+# Verification artifacts — regenerate with tools/shoot.py
+tools/shots/
+
+# IDE / editor state — never ship. The Visual Studio / Copilot index leaks the
+# local username, absolute paths, and names of unshipped pages.
+.vs/
+.vscode/
+
+# Unrelated scaffolding committed by mistake. Not part of this static site, and
+# served publicly (fingerprinting / source disclosure) whenever tracked.
+glass/
+package.json
+package-lock.json

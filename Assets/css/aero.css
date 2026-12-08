@@ -1,0 +1,342 @@
+/* =========================================================================
+   ALLURE — "Ember Metro"
+
+   The 2000s, translated. Frutiger Aero's gloss/glass/bloom/bokeh and Metro's
+   flat live-tile grid, rebuilt in warm-black + ember instead of aqua + lime.
+
+   This is an ADDITIVE layer. It is linked last and only ever overlays or
+   overrides — nothing in allure.css or the page stylesheets depends on it.
+   Delete the six <link> tags and the site returns to its editorial self.
+
+   Load order matters: allure.css -> <page>.css -> aero.css
+   ========================================================================= */
+
+:root {
+    /* Specular white — the Aqua highlight, kept warm so it never goes clinical. */
+    --gloss-hi: rgba(255, 246, 240, 0.34);
+    --gloss-lo: rgba(255, 246, 240, 0.05);
+    --glass-fill: rgba(244, 239, 233, 0.045);
+    --glass-edge: rgba(244, 239, 233, 0.14);
+    --ember-bloom: rgba(232, 65, 44, 0.45);
+}
+
+/* ===================================================== bokeh / orb field ==
+
+   The drifting light-orb field. No JS: the orbs are radial gradients painted
+   onto two pseudo-element layers that drift at different speeds to fake depth. */
+
+/* The orbs must sit BEHIND the copy, which means z-index:-1 — and a negative
+   child paints *before* its parent's background box. `body` carries an opaque
+   --base fill, which would bury the field entirely. html already paints --base
+   to the canvas, so body can safely hand its own fill over and stay clear. */
+body {
+    background: transparent;
+}
+
+.aero-field {
+    position: fixed;
+    inset: -30%;
+    z-index: -1;
+    pointer-events: none;
+    /* Kept deliberately faint. The hero sits on an opaque veil, so anything
+       stronger than this reads as a hard luminance step at the hero's bottom
+       edge rather than as ambient light. */
+    opacity: 0.5;
+}
+
+/* Two layers drifting at different speeds — that difference IS the parallax.
+   Both animate `transform` only: it composites on the GPU. (Animating
+   `background-position` here would repaint a full-viewport, six-gradient layer
+   on every frame — the single most expensive thing this file could do.)
+   The parent is inset -30% so the layers never expose an edge as they move. */
+.aero-field::before,
+.aero-field::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-repeat: no-repeat;
+    will-change: transform;
+}
+
+/* near — bigger, warmer, softer */
+.aero-field::before {
+    background-image:
+        radial-gradient(circle at 12% 22%, rgba(255, 106, 26, 0.09), transparent 42%),
+        radial-gradient(circle at 78% 12%, rgba(255, 95, 162, 0.06), transparent 38%),
+        radial-gradient(circle at 62% 78%, rgba(232, 65, 44, 0.07), transparent 40%);
+    animation: aero-near 44s ease-in-out infinite alternate;
+}
+
+/* far — small, dim, tight, and slower */
+.aero-field::after {
+    background-image:
+        radial-gradient(circle at 32% 62%, rgba(255, 246, 240, 0.045), transparent 22%),
+        radial-gradient(circle at 88% 52%, rgba(255, 106, 26, 0.05), transparent 20%),
+        radial-gradient(circle at 46% 32%, rgba(255, 246, 240, 0.03), transparent 18%);
+    animation: aero-far 68s ease-in-out infinite alternate;
+}
+
+@keyframes aero-near {
+    from { transform: translate3d(-1.5%, -1%, 0) scale(1); }
+    to { transform: translate3d(2.5%, 1.5%, 0) scale(1.06); }
+}
+
+@keyframes aero-far {
+    from { transform: translate3d(1%, 1%, 0) scale(1.04); }
+    to { transform: translate3d(-1.5%, -1.5%, 0) scale(1); }
+}
+
+/* ============================================================ the gloss ==
+
+   The Aqua cap: a specular highlight filling the top half of a control, with
+   a hard bright edge along the top and a dark seat along the bottom. This one
+   recipe is what actually reads as "2000s" — everything else is set dressing. */
+
+.cta {
+    background:
+        linear-gradient(180deg,
+            rgba(255, 246, 240, 0.10) 0%,
+            rgba(255, 246, 240, 0.02) 50%,
+            rgba(0, 0, 0, 0.16) 100%);
+    border-color: var(--glass-edge);
+    backdrop-filter: blur(10px) saturate(1.15);
+    -webkit-backdrop-filter: blur(10px) saturate(1.15);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 246, 240, 0.28),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+        0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* The highlight itself — a lozenge clipped to the upper half. */
+.cta::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 1px;
+    left: 2px;
+    right: 2px;
+    height: 46%;
+    border-radius: 999px 999px 50% 50% / 999px 999px 22% 22%;
+    background: linear-gradient(180deg, var(--gloss-hi), var(--gloss-lo));
+    opacity: 0.9;
+    transition: opacity var(--dur) var(--ease-out);
+    pointer-events: none;
+}
+
+/* On hover the ember fill (from allure.css) floods in beneath the gloss, and
+   the whole control blooms — the Vista "glow on focus". */
+.cta:hover {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 246, 240, 0.45),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+        0 10px 30px rgba(0, 0, 0, 0.45),
+        0 0 34px var(--ember-bloom);
+}
+
+.cta:hover::after {
+    opacity: 1;
+}
+
+.cta:active {
+    box-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, 0.5),
+        0 0 20px var(--ember-bloom);
+}
+
+/* ============================================================== glass nav ==
+
+   Already frosted in allure.css — this adds the bright top edge and the dark
+   seat that make it read as a physical pane of glass rather than a blur. */
+
+/* Desktop only. Below 900px allure.css deliberately swaps the nav's frost for a
+   solid fill (backdrop-filter would make .nav the containing block for the fixed
+   menu sheet inside it). A translucent gradient here would undo that fill and let
+   the page show through the bar. */
+@media (min-width: 901px) {
+    .nav.is-stuck {
+        background: linear-gradient(180deg,
+                rgba(30, 26, 23, 0.62),
+                rgba(11, 10, 10, 0.52));
+        box-shadow:
+            inset 0 1px 0 rgba(255, 246, 240, 0.16),
+            0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+}
+
+/* ========================================================== metro tiles ==
+
+   Metro's half: flat, chrome-less, sharp-cornered tiles that flood with colour
+   on approach. No gloss here on purpose — the tension between the glossy
+   controls and the flat tiles IS the Frutiger-to-Metro transition. */
+
+.ct-card,
+.ab-belief,
+.chapter-item__tags li,
+.pj-chips li,
+.svc-index a,
+.service-tags .tag {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+/* The live-tile flood: an ember wash that rises from the bottom edge. */
+.ct-card::before,
+.ab-belief::before,
+.chapter-item__tags li::before,
+.pj-chips li::before,
+.svc-index a::before,
+.service-tags .tag::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(160deg,
+            rgba(232, 65, 44, 0.22),
+            rgba(255, 106, 26, 0.10) 45%,
+            rgba(255, 95, 162, 0.14));
+    opacity: 0;
+    transform: translateY(35%);
+    transition: opacity var(--dur) var(--ease-out),
+                transform var(--dur) var(--ease-out);
+    pointer-events: none;
+}
+
+.ct-card:hover::before,
+.ab-belief:hover::before,
+.chapter-item__tags li:hover::before,
+.pj-chips li:hover::before,
+.svc-index a:hover::before,
+.service-tags .tag:hover::before {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Small tiles get a hairline glass edge and lift on approach. */
+.chapter-item__tags li,
+.pj-chips li,
+.svc-index a {
+    background: var(--glass-fill);
+    border-color: var(--glass-edge);
+    box-shadow: inset 0 1px 0 rgba(255, 246, 240, 0.10);
+    transition: transform var(--dur) var(--ease-out),
+                border-color var(--dur) var(--ease-out),
+                color var(--dur) var(--ease-out),
+                box-shadow var(--dur) var(--ease-out);
+}
+
+.chapter-item__tags li:hover,
+.pj-chips li:hover,
+.svc-index a:hover {
+    transform: translateY(-2px);
+    color: var(--ink);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 246, 240, 0.24),
+        0 6px 18px rgba(0, 0, 0, 0.4),
+        0 0 18px rgba(232, 65, 44, 0.28);
+}
+
+/* ===================================================== gloss sweep on media ==
+
+   The signature 2000s move: a diagonal specular sweep crossing a glossy
+   surface as the pointer arrives. Applied to the image frames. */
+
+.cover__frame::before,
+.chapter-item__frame::before,
+.svc-module__media::before,
+.ab-portrait::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(115deg,
+            transparent 30%,
+            rgba(255, 246, 240, 0.13) 46%,
+            rgba(255, 246, 240, 0.26) 50%,
+            rgba(255, 246, 240, 0.13) 54%,
+            transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 1100ms var(--ease-out);
+}
+
+.cover:hover .cover__frame::before,
+.chapter-item__frame:hover::before,
+.svc-module__media:hover::before,
+.ab-portrait:hover::before {
+    transform: translateX(120%);
+}
+
+/* Image frames get a glass bezel + bloom, so they sit ON the page like panes. */
+.cover__frame,
+.chapter-item__frame,
+.svc-module__media,
+.ab-portrait,
+.pj-motion__frame {
+    border: 1px solid var(--glass-edge);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 246, 240, 0.16),
+        0 18px 50px rgba(0, 0, 0, 0.5);
+    transition: box-shadow var(--dur) var(--ease-out);
+}
+
+.cover:hover .cover__frame,
+.chapter-item__frame:hover,
+.svc-module__media:hover,
+.ab-portrait:hover {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 246, 240, 0.3),
+        0 18px 50px rgba(0, 0, 0, 0.5),
+        0 0 40px rgba(232, 65, 44, 0.22);
+}
+
+/* ==================================================== glass form controls ==
+
+   Contact's inputs are hairline rules by design. Give the whole form cell the
+   frosted pane instead, so the 2000s reads without boxing every field. */
+
+.ct-form-cell,
+.ct-aside {
+    background:
+        linear-gradient(180deg,
+            rgba(244, 239, 233, 0.05),
+            rgba(244, 239, 233, 0.015) 40%,
+            transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: inset 0 1px 0 rgba(255, 246, 240, 0.12);
+}
+
+/* ============================================================== reduced ==
+
+   The orb drift is pure ambience — the first thing to go.
+   The gloss and glass are static and stay: they are style, not motion. */
+
+@media (prefers-reduced-motion: reduce) {
+    .aero-field::before,
+    .aero-field::after {
+        animation: none;
+    }
+
+    .cover__frame::before,
+    .chapter-item__frame::before,
+    .svc-module__media::before,
+    .ab-portrait::before {
+        display: none;
+    }
+}
+
+/* Backdrop-filter is the most expensive thing here. On small screens, drop it
+   and the orb field — phones pay the most for both and see them the least. */
+@media (max-width: 640px) {
+    .aero-field {
+        display: none;
+    }
+
+    .cta,
+    .ct-form-cell,
+    .ct-aside {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+}

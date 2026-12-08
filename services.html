@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Services · Allure</title>
+    <meta name="description"
+        content="Four capabilities: Photography &amp; Film, Digital, Print &amp; Editorial, Emerging Media. Creative capability, not line items.">
+    <link rel="icon" type="image/png" href="images/opt/favicon-128.png">
+
+    <meta property="og:title" content="Services · Allure">
+    <meta property="og:description" content="Photography &amp; Film. Digital. Print &amp; Editorial. Emerging Media.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Set before first paint: gates every "starts hidden" style. Without JS
+         the reveals never fire, so those styles must never apply. -->
+    <script>document.documentElement.classList.add('js');</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="Assets/css/allure.css">
+    <link rel="stylesheet" href="Assets/css/services.css">
+    <link rel="stylesheet" href="Assets/css/aero.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="aero-field" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="ember-cursor" data-ember aria-hidden="true"></div>
+
+    <header class="nav" data-nav>
+        <a href="index.html" class="nav__logo" aria-label="Allure, home">
+            <img src="images/opt/logo-240.webp" alt="Allure"
+                width="240" height="143" fetchpriority="high" decoding="async">
+            <span class="nav__logo-sub">Creative<br>Collective</span>
+        </a>
+
+        <button class="nav__toggle" data-nav-toggle aria-label="Toggle navigation" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav aria-label="Primary">
+            <ul class="nav__links">
+                <li><a class="nav__link" href="index.html">Home</a></li>
+                <li><a class="nav__link" href="work.html">Work</a></li>
+                <li><a class="nav__link" href="services.html" aria-current="page">Services</a></li>
+                <li><a class="nav__link" href="about.html">About</a></li>
+                <li><a class="nav__link" href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <a href="contact.html" class="cta" data-magnetic="0.3">
+            Get in touch
+            <span class="cta__arrow" aria-hidden="true">&rarr;</span>
+        </a>
+    </header>
+
+    <main id="main">
+
+        <!-- ── Hero ─────────────────────────────────────────────────────── -->
+        <section class="svc-hero">
+            <div class="hero-media" aria-hidden="true">
+                <img src="images/opt/30-2000.webp"
+                    srcset="images/opt/30-1200.webp 1200w, images/opt/30-2000.webp 2000w"
+                    sizes="100vw" alt=""
+                    width="2000" height="2999" fetchpriority="high" decoding="async">
+            </div>
+            <div class="hero-veil" aria-hidden="true"></div>
+
+            <div class="svc-hero__bloom" aria-hidden="true"></div>
+
+            <p class="eyebrow eyebrow--ember">What we do</p>
+
+            <h1 class="svc-hero__title">
+                <span class="unmask"><span>Four rooms.</span></span>
+                <em class="unmask"><span>One point of view.</span></em>
+            </h1>
+
+            <p class="lede reveal">
+                These are capabilities, not line items. You are not buying hours, you
+                are buying the decision about what to leave out, and we made ours
+                before you called.
+            </p>
+
+            <ul class="svc-index reveal">
+                <li><a href="#photography">Photography &amp; Film</a></li>
+                <li><a href="#digital">Digital</a></li>
+                <li><a href="#print">Print &amp; Editorial</a></li>
+                <li><a href="#emerging">Emerging Media</a></li>
+            </ul>
+        </section>
+
+        <!--
+            Each <section class="svc-module"> below is self-contained.
+            To promote one to its own page: copy the block into services-<name>.html,
+            link allure.css + services.css, done. Nothing else references it.
+        -->
+
+        <!-- ── 01 · Photography & Film ──────────────────────────────────── -->
+        <section class="svc-module reveal" id="photography" aria-labelledby="photography-t">
+            <div class="svc-module__media">
+                <img data-blur src="images/opt/22-1200.webp"
+                    srcset="images/opt/22-700.webp 700w, images/opt/22-1200.webp 1200w"
+                    sizes="(max-width: 900px) 100vw, 40vw"
+                    style="background-image: url('images/opt/22-lqip.jpg')"
+                    alt="Close-up portrait of a young woman against a yellow-tan brick wall with a red rail behind her. A green lace veil is drawn across her eyes and one hand, stacked with gold rings, is raised to her forehead. Red lipstick, layered fine gold chains, a diamond stud earring, long dark hair."
+                    width="1200" height="1270" loading="lazy" decoding="async">
+            </div>
+
+            <div class="svc-module__body">
+                <span class="svc-module__n">01</span>
+                <h2 class="svc-module__title" id="photography-t">Photography &amp; Film</h2>
+
+                <p class="svc-module__claim">
+                    One frame stops them. Thirty seconds keep them.
+                </p>
+
+                <p class="svc-module__copy">
+                    We shoot people. A couple at a venue before the light goes, an
+                    athlete on grey seamless with the key pushed hard, a room full of
+                    people who forgot there was a camera, a car and the person who loves
+                    it. The moving image comes off the same day, the same light, the
+                    same eye, so the film and the stills never argue.
+                </p>
+
+                <ul class="svc-module__list">
+                    <li>Portraits &amp; editorial</li>
+                    <li>Pre-wedding &amp; engagement</li>
+                    <li>Studio &amp; sports</li>
+                    <li>Event coverage</li>
+                    <li>Automotive</li>
+                    <li>Moving image &amp; edit</li>
+                </ul>
+
+                <a href="contact.html" class="svc-module__more">
+                    Discuss a shoot <span aria-hidden="true">&rarr;</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- ── 02 · Digital ─────────────────────────────────────────────── -->
+        <section class="svc-module reveal" id="digital" aria-labelledby="digital-t">
+            <div class="svc-module__media">
+                <img data-blur src="images/opt/33-1200.webp"
+                    srcset="images/opt/33-700.webp 700w, images/opt/33-1200.webp 1200w"
+                    sizes="(max-width: 900px) 100vw, 40vw"
+                    style="background-image: url('images/opt/33-lqip.jpg')"
+                    alt="A young woman in a pink hoodie, grey cargo trousers and white sneakers sits on the asphalt, leaning back against the front bumper of a white Honda Civic under an industrial loading canopy with a yellow painted stripe. A blue semi truck and a green treeline sit behind her in flat overcast light."
+                    width="1200" height="1155" loading="lazy" decoding="async">
+            </div>
+
+            <div class="svc-module__body">
+                <span class="svc-module__n">02</span>
+                <h2 class="svc-module__title" id="digital-t">Digital</h2>
+
+                <p class="svc-module__claim">
+                    You're already looking at one.
+                </p>
+
+                <p class="svc-module__copy">
+                    Campaign sites, portfolios and archives that carry the grade of the
+                    photograph instead of framing it. Fast on one bar, readable at any
+                    size, and built for everyone who lands on them.
+                </p>
+
+                <ul class="svc-module__list">
+                    <li>Campaign sites</li>
+                    <li>Portfolios &amp; archives</li>
+                    <li>Design systems</li>
+                    <li>Motion &amp; interaction</li>
+                    <li>Performance</li>
+                    <li>Accessibility</li>
+                </ul>
+
+                <a href="contact.html" class="svc-module__more">
+                    Discuss a build <span aria-hidden="true">&rarr;</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- ── 03 · Print & Editorial ───────────────────────────────────── -->
+        <section class="svc-module reveal" id="print" aria-labelledby="print-t">
+            <div class="svc-module__media">
+                <img data-blur src="images/opt/23-1200.webp"
+                    srcset="images/opt/23-700.webp 700w, images/opt/23-1200.webp 1200w"
+                    sizes="(max-width: 900px) 100vw, 40vw"
+                    style="background-image: url('images/opt/23-lqip.jpg')"
+                    alt="A close editorial portrait of a young woman in a leopard-print beret, looking down, with long dark curly hair, dramatic lashes, a gold chain and a burgundy fur-trimmed collar, against a soft green outdoor background."
+                    width="1200" height="1246" loading="lazy" decoding="async">
+            </div>
+
+            <div class="svc-module__body">
+                <span class="svc-module__n">03</span>
+                <h2 class="svc-module__title" id="print-t">Print &amp; Editorial</h2>
+
+                <p class="svc-module__claim">
+                    The one object nobody throws away.
+                </p>
+
+                <p class="svc-module__copy">
+                    Magazines, lookbooks, campaign books and the printed matter that
+                    outlives the launch. Ask us for a brochure and you will get a
+                    publication. That is not scope creep, it is the whole point.
+                </p>
+
+                <ul class="svc-module__list">
+                    <li>Editorial design</li>
+                    <li>Lookbooks</li>
+                    <li>Campaign books</li>
+                    <li>Typography</li>
+                    <li>Paper &amp; finish</li>
+                    <li>Print production</li>
+                </ul>
+
+                <a href="contact.html" class="svc-module__more">
+                    Discuss a publication <span aria-hidden="true">&rarr;</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- ── 04 · Emerging Media ──────────────────────────────────────── -->
+        <section class="svc-module reveal" id="emerging" aria-labelledby="emerging-t">
+            <div class="svc-module__media">
+                <img data-blur src="images/opt/18-1200.webp"
+                    srcset="images/opt/18-700.webp 700w, images/opt/18-1200.webp 1200w"
+                    sizes="(max-width: 900px) 100vw, 40vw"
+                    style="background-image: url('images/opt/18-lqip.jpg')"
+                    alt="A red-saturated portrait of a young man in a red denim jacket and sunglasses reclining against an exposed brick wall, a silver chain at his neck, with a large graphic pop-art painting of a woman on the wall behind him."
+                    width="1200" height="1544" loading="lazy" decoding="async">
+            </div>
+
+            <div class="svc-module__body">
+                <span class="svc-module__n">04</span>
+                <h2 class="svc-module__title" id="emerging-t">Emerging Media</h2>
+
+                <p class="svc-module__claim">
+                    The format that doesn't have a rate card yet.
+                </p>
+
+                <p class="svc-module__copy">
+                    Where the medium is still being argued about: immersive, spatial,
+                    generative, whatever it is called by the time you read this. We
+                    take these on when the idea genuinely needs them, and not before.
+                </p>
+
+                <ul class="svc-module__list">
+                    <li>Immersive &amp; spatial</li>
+                    <li>Generative systems</li>
+                    <li>Installation</li>
+                    <li>Interactive film</li>
+                    <li>Prototypes</li>
+                    <li>R&amp;D</li>
+                </ul>
+
+                <a href="contact.html" class="svc-module__more">
+                    Bring us the weird one <span aria-hidden="true">&rarr;</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- ── Close ────────────────────────────────────────────────────── -->
+        <section class="svc-close reveal">
+            <p class="eyebrow eyebrow--ember">Where to start</p>
+            <h2>Tell us the brief you're afraid to write.</h2>
+            <a href="contact.html" class="cta" data-magnetic="0.4">
+                Start a project
+                <span class="cta__arrow" aria-hidden="true">&rarr;</span>
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer__grid">
+            <p class="footer__tagline">Let's make something they can't scroll past.</p>
+
+            <div class="footer__col">
+                <span class="eyebrow">Navigate</span>
+                <a href="index.html">Home</a>
+                <a href="work.html">Work</a>
+                <a href="services.html">Services</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div class="footer__col">
+                <span class="eyebrow">Connect</span>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a>
+                <a href="mailto:AllureCreativeCollective@gmail.com">AllureCreativeCollective<wbr>@gmail.com</a>
+            </div>
+        </div>
+
+        <img class="footer__mark" src="images/opt/logo-950.webp" alt="" aria-hidden="true"
+            width="949" height="565" loading="lazy" decoding="async">
+
+        <div class="footer__bottom">
+            <span>&copy; 2026 Allure &middot; Creative Media</span>
+            <span>Ontario, Canada</span>
+        </div>
+    </footer>
+
+    <script type="module" src="Assets/js/allure.js"></script>
+</body>
+
+</html>

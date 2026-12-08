@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>About · Allure</title>
+    <meta name="description"
+        content="Allure is a creative collective disguised as a media agency. Our worldview, our rules, and why we shoot in the dark.">
+    <link rel="icon" type="image/png" href="images/opt/favicon-128.png">
+
+    <meta property="og:title" content="About · Allure">
+    <meta property="og:description" content="A creative collective disguised as a media agency.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Set before first paint: gates every "starts hidden" style. Without JS
+         the reveals never fire, so those styles must never apply. -->
+    <script>document.documentElement.classList.add('js');</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="Assets/css/allure.css">
+    <link rel="stylesheet" href="Assets/css/about.css">
+    <link rel="stylesheet" href="Assets/css/aero.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="aero-field" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="ember-cursor" data-ember aria-hidden="true"></div>
+
+    <header class="nav" data-nav>
+        <a href="index.html" class="nav__logo" aria-label="Allure, home">
+            <img src="images/opt/logo-240.webp" alt="Allure"
+                width="240" height="143" fetchpriority="high" decoding="async">
+            <span class="nav__logo-sub">Creative<br>Collective</span>
+        </a>
+
+        <button class="nav__toggle" data-nav-toggle aria-label="Toggle navigation" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav aria-label="Primary">
+            <ul class="nav__links">
+                <li><a class="nav__link" href="index.html">Home</a></li>
+                <li><a class="nav__link" href="work.html">Work</a></li>
+                <li><a class="nav__link" href="services.html">Services</a></li>
+                <li><a class="nav__link" href="about.html" aria-current="page">About</a></li>
+                <li><a class="nav__link" href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <a href="contact.html" class="cta" data-magnetic="0.3">
+            Get in touch
+            <span class="cta__arrow" aria-hidden="true">&rarr;</span>
+        </a>
+    </header>
+
+    <main id="main">
+
+        <!-- ── Hero ─────────────────────────────────────────────────────── -->
+        <section class="ab-hero">
+            <div class="hero-media" aria-hidden="true">
+                <img src="images/opt/24-2000.webp"
+                    srcset="images/opt/24-1200.webp 1200w, images/opt/24-2000.webp 2000w"
+                    sizes="100vw" alt=""
+                    width="2000" height="1250" fetchpriority="high" decoding="async">
+            </div>
+            <div class="hero-veil" aria-hidden="true"></div>
+
+            <div class="ab-hero__bloom" aria-hidden="true"></div>
+
+            <p class="eyebrow eyebrow--ember">Who we are</p>
+
+            <h1 class="ab-hero__title">
+                <span class="unmask"><span>A creative collective</span></span>
+                <em class="unmask"><span>disguised as a media agency.</span></em>
+            </h1>
+
+            <p class="lede reveal">
+                We are not here to be your vendor. We are here to make the thing
+                your competitors will spend next year quietly copying.
+            </p>
+        </section>
+
+        <!-- ── Manifesto ────────────────────────────────────────────────── -->
+        <section class="ab-manifesto" aria-labelledby="manifesto">
+            <div class="ab-portrait reveal">
+                <img data-blur src="images/opt/3-1200.webp"
+                    srcset="images/opt/3-700.webp 700w, images/opt/3-1200.webp 1200w"
+                    sizes="(max-width: 900px) 100vw, 40vw"
+                    style="background-image: url('images/opt/3-lqip.jpg')"
+                    alt="A silhouetted portrait, almost the whole frame given over to shadow"
+                    width="1000" height="1250" loading="lazy" decoding="async">
+            </div>
+
+            <div class="ab-manifesto__body reveal">
+                <h2 class="u-sr" id="manifesto">Our worldview</h2>
+                <p>
+                    Every brand can afford to be liked now. Almost none of them are
+                    willing to be remembered.
+                </p>
+                <p>
+                    Being liked is cheap. It is a well-lit photo, a safe headline, a
+                    palette approved by six people who were each protecting something.
+                    It tests well, it launches quietly, and six weeks later nobody can
+                    tell you a single frame of it.
+                </p>
+                <p>
+                    Being remembered costs something. It means choosing a position
+                    somebody could disagree with. It means leaving the shadow in the
+                    photograph instead of lighting it out. It means the version of the
+                    work that makes one person in the room uncomfortable is usually the
+                    one worth shipping.
+                </p>
+                <p>
+                    We started Allure because we kept watching good ideas get sanded
+                    down into forgettable ones, and we would rather make one thing
+                    that stays than ten that vanish.
+                </p>
+            </div>
+        </section>
+
+        <!-- ── Beliefs ──────────────────────────────────────────────────── -->
+        <section class="ab-beliefs" aria-labelledby="beliefs">
+            <div class="reveal">
+                <p class="eyebrow eyebrow--ember">House rules</p>
+                <h2 class="ab-hero__title" style="font-size: var(--step-xl); margin: 1rem 0 0;" id="beliefs">
+                    Four things we <em>won't</em> negotiate.
+                </h2>
+            </div>
+
+            <div class="ab-beliefs__grid">
+                <div class="ab-belief reveal">
+                    <span class="ab-belief__n">01</span>
+                    <h3>Taste is the strategy</h3>
+                    <p>
+                        You can brief a deliverable. You cannot brief judgement. What
+                        you are actually buying is the decision about what to leave out.
+                    </p>
+                </div>
+
+                <div class="ab-belief reveal">
+                    <span class="ab-belief__n">02</span>
+                    <h3>Restraint is the luxury</h3>
+                    <p>
+                        Anyone can add. Empty space, patience, and one perfect gesture
+                        beat ten effects, on a page, in a frame, in a room.
+                    </p>
+                </div>
+
+                <div class="ab-belief reveal">
+                    <span class="ab-belief__n">03</span>
+                    <h3>Imperfection on purpose</h3>
+                    <p>
+                        The hand-drawn mark, the frame that sits slightly off the grid.
+                        Controlled chaos. Never sloppy, never accidental.
+                    </p>
+                </div>
+
+                <div class="ab-belief reveal">
+                    <span class="ab-belief__n">04</span>
+                    <h3>No work we'd hide</h3>
+                    <p>
+                        If it would not go in the archive, it does not go out the door.
+                        There is no B-tier client tier.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── Credo ────────────────────────────────────────────────────── -->
+        <section class="ab-credo reveal">
+            <p class="eyebrow">The whole thing, in one line</p>
+            <h2>
+                We don't chase trends.
+                <strong>We make culture remember.</strong>
+            </h2>
+        </section>
+
+        <!-- ── Crew ─────────────────────────────────────────────────────── -->
+        <section class="ab-crew" aria-labelledby="crew">
+            <div class="reveal">
+                <p class="eyebrow eyebrow--ember">The collective</p>
+                <h2 class="ab-hero__title" style="font-size: var(--step-xl); margin: 1rem 0 0;" id="crew">
+                    Small on purpose.
+                </h2>
+            </div>
+
+            <ul class="ab-crew__list reveal">
+                <li>
+                    <span class="ab-crew__role">Creative Direction</span>
+                    <span class="ab-crew__note">Position, concept, the argument</span>
+                </li>
+                <li>
+                    <span class="ab-crew__role">Film &amp; Photography</span>
+                    <span class="ab-crew__note">Camera, light, the frame</span>
+                </li>
+                <li>
+                    <span class="ab-crew__role">Design &amp; Editorial</span>
+                    <span class="ab-crew__note">Type, layout, print</span>
+                </li>
+                <li>
+                    <span class="ab-crew__role">Digital &amp; Systems</span>
+                    <span class="ab-crew__note">Platforms, build, performance</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- ── Close ────────────────────────────────────────────────────── -->
+        <section class="pj-next section reveal"
+            style="display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;border-top:1px solid var(--line);">
+            <div>
+                <p class="eyebrow eyebrow--ember">Still reading</p>
+                <h2 style="font-size: var(--step-xl); font-style: italic;">Then you're our kind of client.</h2>
+            </div>
+            <a href="contact.html" class="cta" data-magnetic="0.4">
+                Start a project
+                <span class="cta__arrow" aria-hidden="true">&rarr;</span>
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer__grid">
+            <p class="footer__tagline">Let's make something they can't scroll past.</p>
+
+            <div class="footer__col">
+                <span class="eyebrow">Navigate</span>
+                <a href="index.html">Home</a>
+                <a href="work.html">Work</a>
+                <a href="services.html">Services</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div class="footer__col">
+                <span class="eyebrow">Connect</span>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a>
+                <a href="mailto:AllureCreativeCollective@gmail.com">AllureCreativeCollective<wbr>@gmail.com</a>
+            </div>
+        </div>
+
+        <img class="footer__mark" src="images/opt/logo-950.webp" alt="" aria-hidden="true"
+            width="949" height="565" loading="lazy" decoding="async">
+
+        <div class="footer__bottom">
+            <span>&copy; 2026 Allure &middot; Creative Media</span>
+            <span>Ontario, Canada</span>
+        </div>
+    </footer>
+
+    <script type="module" src="Assets/js/allure.js"></script>
+</body>
+
+</html>
