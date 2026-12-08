@@ -19,11 +19,14 @@
     position: absolute;
     inset: 0;
     z-index: -1;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
 }
 
 .hero__video {
-    width: 100%;
-    height: 100%;
+    width: 100vmax;
+    height: 100vmax;
     object-fit: cover;
     /* Grade the footage into the palette: warm, dimmed, slightly abstracted. */
     filter: saturate(0.75) contrast(1.08) brightness(0.62);
@@ -244,6 +247,10 @@
                 scale var(--dur) var(--ease-out);
 }
 
+.cover__img--green-reverie {
+    object-position: center top;
+}
+
 .js .cover__img {
     opacity: 0;
 }
@@ -317,7 +324,7 @@
     }
 
     .tease__grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .cover--tall {
@@ -325,7 +332,13 @@
     }
 
     .cover--tall .cover__frame {
-        aspect-ratio: 4 / 5;
+        height: auto;
+        aspect-ratio: 4 / 3;
+    }
+
+    .cover__img {
+        position: absolute;
+        inset: 0;
     }
 }
 
